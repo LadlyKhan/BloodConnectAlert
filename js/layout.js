@@ -88,9 +88,10 @@
               <div class="flex items-center gap-2.5 pl-3 border-l border-slate-200">
                 <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-800 text-sm font-bold flex items-center justify-center" aria-hidden="true">${esc(initials(userName))}</div>
                 <div class="hidden md:block leading-tight"><div class="text-sm font-semibold text-slate-900" id="bc-user-name"></div><div class="text-xs text-slate-500">${esc(ROLE_LABEL[role])}</div></div>
-              </div>` : `
+              </div>
+              <button type="button" onclick="window.BCSession && BCSession.signOut()" aria-label="Sign out" class="h-10 px-3 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 text-sm font-medium flex items-center gap-2 ${RING}"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i><span class="hidden sm:inline">Sign out</span></button>` : `
               <a href="login.html" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition-all ${RING}">Log in</a>
-              <a href="register.html" class="bg-brand-800 hover:bg-brand-900 text-white font-medium text-sm px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition-all ${RING}">Register</a>`;
+              <a href="auth.html" class="bg-brand-800 hover:bg-brand-900 text-white font-medium text-sm px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition-all ${RING}">Register</a>`;
 
     const header = `
       <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">

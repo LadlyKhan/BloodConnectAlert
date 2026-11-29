@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My facility | BloodConnect Alert</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style> body { font-family: 'Inter', sans-serif; } h1, h2, h3 { font-family: 'Poppins', sans-serif; } </style>
+</head>
+<body class="text-slate-800 bg-slate-50 antialiased">
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-8">
+    <h1 id="page-title" class="text-2xl font-bold text-slate-900">My facility</h1>
+    <p id="page-sub" class="text-sm text-slate-500 mt-1">Loading...</p>
+
+    <div id="status-card" class="hidden mt-5 bg-white rounded-xl border border-slate-200 p-4 flex items-start gap-3">
+      <span id="status-badge" class="shrink-0 px-2.5 py-1 rounded-full text-xs font-semibold"></span>
+      <p id="status-text" class="text-sm text-slate-600"></p>
+    </div>
+
+    <form id="facility-form" class="hidden mt-5 bg-white rounded-xl border border-slate-200 p-6 space-y-4" novalidate>
+      <div>
+        <label for="f-name" class="block text-sm font-medium mb-1">Facility name <span class="text-red-600">*</span></label>
+        <input id="f-name" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label for="f-address" class="block text-sm font-medium mb-1">Address <span class="text-red-600">*</span></label>
+        <input id="f-address" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label for="f-contact" class="block text-sm font-medium mb-1">Contact (optional)</label>
+        <input id="f-contact" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+      <div>
+        <label for="f-rep" class="block text-sm font-medium mb-1">Representative name (optional)</label>
+        <input id="f-rep" type="text" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+      </div>
+
+      <p id="form-message" class="text-sm hidden" role="alert"></p>
+
+      <button id="save-btn" type="submit"
+              class="w-full rounded-lg bg-brand-800 text-white py-2.5 text-sm font-semibold hover:opacity-90 disabled:opacity-50">
+        Register facility
+      </button>
+    </form>
+  </main>
+
+  <!-- PASTE the Supabase CDN script line from supabase-check.html here -->
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/facility.js"></script>
+</body>
+</html>

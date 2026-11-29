@@ -174,7 +174,16 @@
     </div>
   </footer>
 
-  <script src="js/layout.js"></script>
-  <script>BC.renderShell({});</script>
+  <!-- PASTE the Supabase CDN script line from supabase-check.html here -->
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/session.js"></script>
+<script src="js/layout.js"></script>
+
+<script src="js/boot.js"></script>
+<script>
+  BCBoot.start();
+</script>
 </body>
 </html>
