@@ -18,11 +18,14 @@
     verifier: { home: "verifier-home", main: [
       ["verifier-home", "Queue", "fa-inbox"], ["verifier-home#active", "Active requests", "fa-list-check"],
       ["matching", "Matching", "fa-users"], ["shortage-dashboard", "Dashboard", "fa-chart-column"]] },
-    hospital: { home: "hospital-home", main: [
-      ["hospital-home", "Home", "fa-house"], ["stock-search", "Stock search", "fa-magnifying-glass"],
-      ["inquiry-history", "Inquiries", "fa-comments"]] },
-    bank: { home: "bank-home", main: [
-      ["bank-home", "Home", "fa-house"], ["donations", "Donations", "fa-droplet"],
+    
+hospital: { home: "hospital-home", main: [
+  ["hospital-home", "Home", "fa-house"],
+  ["hospital-home#stock-search", "Stock Search", "fa-magnifying-glass"],
+  ["hospital-home#inquiries", "Inquiries", "fa-comments"]
+] },
+
+blood_bank: { home: "bank-home", main: [      ["bank-home", "Home", "fa-house"], ["donations", "Donations", "fa-droplet"],
       ["inventory", "Inventory", "fa-box-archive"], ["inquiry-inbox", "Inquiries", "fa-envelope-open-text"]],
       more: [["thresholds", "Thresholds", "fa-sliders"], ["shortage-dashboard", "Dashboard", "fa-chart-column"]] },
     admin: { home: "admin-home", main: [
@@ -31,8 +34,7 @@
       more: [["configuration", "Configuration", "fa-gear"], ["shortage-dashboard", "Dashboard", "fa-chart-column"]] }
   };
   const ROLE_LABEL = { donor: "Donor", requester: "Requester", verifier: "Verifier",
-    hospital: "Hospital", bank: "Blood Bank", admin: "Admin" };
-
+hospital: "Hospital", blood_bank: "Blood Bank", admin: "Admin" };
   const href = (key) => key.includes("#") ? key.replace("#", ".html#") : key + ".html";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");

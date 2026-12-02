@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Dashboard | BloodConnect Alert</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="text-slate-800 bg-slate-50 antialiased">
+
+  <main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Dashboard heading -->
+    <section id="home" class="scroll-mt-24 mb-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold text-brand-800 mb-1">HOSPITAL PORTAL</p>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+            Hospital Dashboard
+          </h1>
+          <p class="text-sm text-slate-500 mt-2">
+            View reported blood availability and manage your blood inquiries.
+          </p>
+        </div>
+
+        <span class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm text-slate-600">
+          <i class="fa-solid fa-hospital text-brand-800"></i>
+          Hospital account
+        </span>
+      </div>
+    </section>
+
+    <!-- Dashboard overview -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-slate-500">My inquiries</p>
+          <i class="fa-solid fa-comments text-brand-800"></i>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-1">Inquiry data not connected yet</p>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-slate-500">Pending responses</p>
+          <i class="fa-solid fa-clock text-amber-600"></i>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-1">Inquiry data not connected yet</p>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5">
+  <div class="flex items-center justify-between">
+    <p class="text-sm text-slate-500">Facility status</p>
+    <i class="fa-solid fa-shield-halved text-brand-800"></i>
+  </div>
+  <p id="facility-status" class="text-lg font-bold text-slate-900 mt-3">
+    Loading...
+  </p>
+  <p id="facility-status-description" class="text-xs text-slate-400 mt-1">
+    Checking your registered facility
+  </p>
+  <a href="facility.html"
+     class="inline-block mt-3 text-sm font-semibold text-brand-800 hover:underline">
+    Manage facility →
+  </a>
+</article>
+
+    </section>
+
+    <!-- Quick actions -->
+    <section class="mb-10">
+      <h2 class="text-lg font-bold text-slate-900 mb-4">Quick actions</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+        <a href="#stock-search"
+           class="bg-brand-800 hover:bg-brand-900 text-white rounded-xl p-5 flex items-center gap-4 transition-colors">
+          <span class="w-11 h-11 rounded-lg bg-white/15 flex items-center justify-center">
+            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+          </span>
+          <span>
+            <span class="block font-semibold">Search reported blood stock</span>
+            <span class="block text-xs text-white/75 mt-1">View availability reported by blood banks</span>
+          </span>
+        </a>
+
+        <a href="#inquiries"
+           class="bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-5 flex items-center gap-4 transition-colors">
+          <span class="w-11 h-11 rounded-lg bg-brand-50 text-brand-800 flex items-center justify-center">
+            <i class="fa-solid fa-clipboard-list text-lg"></i>
+          </span>
+          <span>
+            <span class="block font-semibold text-slate-900">My inquiries</span>
+            <span class="block text-xs text-slate-500 mt-1">Review your previous inquiries</span>
+          </span>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- Stock search -->
+    <section id="stock-search" class="scroll-mt-24 mb-10">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-slate-900">Blood stock search</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Search reported availability from registered blood banks.
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-blue-50 border border-blue-100 p-4 mb-5">
+          <p class="text-sm text-blue-800">
+            <i class="fa-solid fa-circle-info mr-1"></i>
+            Reported availability is informational only. An inquiry does not reserve or transfer blood units.
+          </p>
+        </div>
+
+        <form id="stock-search-form" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+          <div>
+            <label for="blood-group" class="block text-sm font-medium text-slate-700 mb-1">
+              Blood group
+            </label>
+            <select id="blood-group" required
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="">Select group</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+              <option>O+</option>
+              <option>O-</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="component" class="block text-sm font-medium text-slate-700 mb-1">
+              Blood component
+            </label>
+            <select id="component"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white">
+              <option value="">Any component</option>
+              <option value="Whole Blood">Whole Blood</option>
+              <option value="Packed Red Blood Cells">Packed Red Blood Cells</option>
+              <option value="Platelets">Platelets</option>
+              <option value="Plasma">Plasma</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="quantity" class="block text-sm font-medium text-slate-700 mb-1">
+              Required units
+            </label>
+            <input id="quantity" type="number" min="1" max="100" value="1" required
+                   class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
+          </div>
+
+          <div class="sm:col-span-3">
+            <button type="submit"
+                    class="w-full sm:w-auto rounded-lg bg-brand-800 hover:bg-brand-900 text-white px-6 py-2.5 text-sm font-semibold transition-colors">
+              <i class="fa-solid fa-magnifying-glass mr-2"></i>
+              Search availability
+            </button>
+          </div>
+
+        </form>
+
+        <div id="search-message" class="hidden mt-5 rounded-lg p-4 text-sm" role="status" aria-live="polite"></div>
+
+        <div id="search-results" class="hidden mt-5">
+          <h3 class="font-semibold text-slate-900 mb-3">Search results</h3>
+          <div id="search-results-content" class="text-sm text-slate-600"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Inquiries -->
+    <section id="inquiries" class="scroll-mt-24 mb-10">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">My inquiries</h2>
+            <p class="text-sm text-slate-500 mt-1">
+              Track responses from blood banks.
+            </p>
+          </div>
+        </div>
+
+        
+<form id="inquiry-form" class="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-4">
+  <h3 class="font-semibold text-slate-900">Submit a new inquiry</h3>
+
+  <div>
+    <label for="inquiry-bank" class="block text-sm font-medium mb-1">Blood Bank</label>
+    <select id="inquiry-bank" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm">
+      <option value="">Loading approved Blood Banks...</option>
+    </select>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <div>
+      <label for="inquiry-group" class="block text-sm font-medium mb-1">Blood group</label>
+      <select id="inquiry-group" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm">
+        <option value="">Select blood group</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>AB+</option><option>AB-</option>
+        <option>O+</option><option>O-</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="inquiry-quantity" class="block text-sm font-medium mb-1">Required units</label>
+      <input id="inquiry-quantity" type="number" min="1" max="100" value="1" required class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
+    </div>
+  </div>
+
+  <p id="inquiry-message" class="hidden text-sm" role="status" aria-live="polite"></p>
+
+  <button id="inquiry-submit" type="submit" class="rounded-lg bg-brand-800 hover:bg-brand-900 text-white px-5 py-2.5 text-sm font-semibold disabled:opacity-50">
+    Submit inquiry
+  </button>
+</form>
+
+        <div id="inquiry-list" class="rounded-lg border border-dashed border-slate-300 p-8 text-center">
+          <i class="fa-solid fa-inbox text-3xl text-slate-300"></i>
+          <p class="text-sm font-semibold text-slate-700 mt-3">No inquiry information loaded</p>
+          <p class="text-xs text-slate-500 mt-1">
+            Your inquiry history will appear here when the database connection is implemented.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/boot.js"></script>
+
+  <script>
+    (async function () {
+      const profile = await BCBoot.start({
+        protect: true,
+        roles: ["hospital"],
+        page: "hospital-home"
+      });
+
+      if (!profile) return;
+      // Load the signed-in hospital's facility verification status.
+async function loadFacilityStatus() {
+  const statusElement = document.getElementById("facility-status");
+  const descriptionElement = document.getElementById("facility-status-description");
+
+  const session = await BCSession.getSession();
+
+  if (!session) {
+    statusElement.textContent = "Unavailable";
+    descriptionElement.textContent = "Please sign in again.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("facilities")
+    .select("name, verification_status")
+    .eq("owner_profile_id", session.user.id)
+    .eq("facility_type", "Hospital")
+    .order("created_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Facility status error:", error);
+    statusElement.textContent = "Could not load";
+    descriptionElement.textContent = error.message;
+    return;
+  }
+
+  if (!data) {
+    statusElement.textContent = "Not registered";
+    descriptionElement.textContent = "Register your hospital facility first.";
+    return;
+  }
+
+  statusElement.textContent = data.verification_status;
+
+  const descriptions = {
+    Pending: "Your hospital is awaiting verification.",
+    Approved: "Your hospital facility is verified.",
+    Rejected: "Your hospital registration was rejected.",
+    Suspended: "Your hospital facility is suspended."
+  };
+
+  descriptionElement.textContent =
+    descriptions[data.verification_status] || "Facility status retrieved.";
+}
+
+await loadFacilityStatus();
+
+// Load inquiry history belonging to this hospital.
+async function loadInquiries() {
+  const container = document.getElementById("inquiry-list");
+
+  container.textContent = "Loading your inquiries...";
+
+  const session = await BCSession.getSession();
+
+  if (!session) {
+    container.textContent = "Please sign in again.";
+    return;
+  }
+
+  const { data: facility, error: facilityError } = await supabaseClient
+    .from("facilities")
+    .select("id")
+    .eq("owner_profile_id", session.user.id)
+    .eq("facility_type", "Hospital")
+    .order("created_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+
+  if (facilityError) {
+    console.error("Hospital facility lookup failed:", facilityError);
+    container.textContent = "Could not load your hospital facility.";
+    return;
+  }
+
+  if (!facility) {
+    container.textContent = "No registered hospital facility found.";
+    return;
+  }
+
+  const { data: inquiries, error } = await supabaseClient
+    .from("inquiries")
+    .select("id, blood_group, quantity, status, response_time, created_at")
+    .eq("hospital_facility_id", facility.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Inquiry history failed:", error);
+    container.textContent = "Could not load inquiries: " + error.message;
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!inquiries || inquiries.length === 0) {
+    const heading = document.createElement("p");
+    heading.className = "font-semibold text-slate-700";
+    heading.textContent = "No inquiries yet";
+
+    const description = document.createElement("p");
+    description.className = "text-xs text-slate-500 mt-2";
+    description.textContent =
+      "Your submitted blood availability inquiries will appear here.";
+
+    container.append(heading, description);
+    return;
+  }
+
+  const heading = document.createElement("p");
+  heading.className = "text-sm font-semibold text-slate-700 mb-4";
+  heading.textContent = inquiries.length + " inquiry record(s)";
+  container.appendChild(heading);
+
+  inquiries.forEach((item) => {
+    const card = document.createElement("div");
+    card.className =
+      "border border-slate-200 rounded-lg p-4 mb-3 text-left";
+
+    const title = document.createElement("p");
+    title.className = "font-semibold text-slate-900";
+    title.textContent =
+      item.blood_group + " · " + item.quantity + " unit(s)";
+
+    const status = document.createElement("span");
+    const statusStyles = {
+      Pending: "bg-amber-100 text-amber-800",
+      Available: "bg-green-100 text-green-800",
+      Unavailable: "bg-red-100 text-red-800"
+    };
+
+    status.className =
+      "inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-semibold " +
+      (statusStyles[item.status] || "bg-slate-100 text-slate-700");
+
+    status.textContent = item.status || "Unknown";
+
+    const date = document.createElement("p");
+    date.className = "text-xs text-slate-500 mt-2";
+    date.textContent = item.created_at
+      ? "Submitted: " + new Date(item.created_at).toLocaleString()
+      : "Submission date unavailable";
+
+    card.append(title, status, date);
+
+    if (item.response_time) {
+      const response = document.createElement("p");
+      response.className = "text-xs text-slate-500 mt-1";
+      response.textContent =
+        "Response recorded: " +
+        new Date(item.response_time).toLocaleString();
+      card.appendChild(response);
+    }
+
+    container.appendChild(card);
+  });
+}
+
+await loadInquiries();
+
+const inquiryForm = document.getElementById("inquiry-form");
+const bankSelect = document.getElementById("inquiry-bank");
+const inquiryMessage = document.getElementById("inquiry-message");
+const inquiryButton = document.getElementById("inquiry-submit");
+
+function showInquiryMessage(message, isError = false) {
+  inquiryMessage.textContent = message;
+  inquiryMessage.className = "text-sm " +
+    (isError ? "text-red-700" : "text-green-700");
+}
+
+async function loadApprovedBanks() {
+  const { data, error } = await supabaseClient
+    .from("facilities")
+    .select("id, name")
+    .eq("facility_type", "Blood Bank")
+    .eq("verification_status", "Approved")
+    .order("name");
+
+  bankSelect.replaceChildren();
+
+  if (error) {
+    console.error("Blood Bank loading failed:", error);
+    bankSelect.add(new Option("Could not load Blood Banks", ""));
+    showInquiryMessage("Could not load approved Blood Banks: " + error.message, true);
+    return;
+  }
+
+  bankSelect.add(new Option("Select a Blood Bank", ""));
+
+  (data || []).forEach(bank => {
+    bankSelect.add(new Option(bank.name, bank.id));
+  });
+
+  if (!data || data.length === 0) {
+    bankSelect.add(new Option("No approved Blood Banks available", ""));
+  }
+}
+
+await loadApprovedBanks();
+
+inquiryForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const bankId = bankSelect.value;
+  const bloodGroup = document.getElementById("inquiry-group").value;
+  const quantity = Number(document.getElementById("inquiry-quantity").value);
+
+  if (!bankId || !bloodGroup || !Number.isInteger(quantity) || quantity < 1) {
+    showInquiryMessage("Please complete all fields correctly.", true);
+    return;
+  }
+
+  inquiryButton.disabled = true;
+  inquiryButton.textContent = "Submitting...";
+
+  try {
+    const session = await BCSession.getSession();
+
+    if (!session) {
+      throw new Error("Your session has expired. Please sign in again.");
+    }
+
+    const { data: hospital, error: hospitalError } = await supabaseClient
+      .from("facilities")
+      .select("id")
+      .eq("owner_profile_id", session.user.id)
+      .eq("facility_type", "Hospital")
+      .order("created_at", { ascending: true })
+      .limit(1)
+      .maybeSingle();
+
+    if (hospitalError) throw hospitalError;
+    if (!hospital) throw new Error("Your Hospital facility was not found.");
+
+    const { error: insertError } = await supabaseClient
+      .from("inquiries")
+      .insert({
+        hospital_facility_id: hospital.id,
+        blood_bank_facility_id: bankId,
+        blood_group: bloodGroup,
+        quantity: quantity
+      });
+
+    if (insertError) throw insertError;
+
+    showInquiryMessage("Inquiry submitted successfully. Status: Pending.");
+    inquiryForm.reset();
+
+    await loadInquiries();
+
+  } catch (error) {
+    console.error("Inquiry submission failed:", error);
+    showInquiryMessage("Submission failed: " + error.message, true);
+  } finally {
+    inquiryButton.disabled = false;
+    inquiryButton.textContent = "Submit inquiry";
+  }
+});
+
+
+
+      // The search interface is prepared, but real stock lookup
+      // will be connected to the approved inventory workflow.
+      const form = document.getElementById("stock-search-form");
+      const message = document.getElementById("search-message");
+      const results = document.getElementById("search-results");
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        message.className = "mt-5 rounded-lg bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800";
+        message.textContent =
+          "Stock search is not connected to the live inventory yet. No availability has been confirmed.";
+
+        results.classList.add("hidden");
+      });
+    })();
+  </script>
+
+</body>
+</html>

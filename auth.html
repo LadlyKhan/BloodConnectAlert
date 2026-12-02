@@ -1,64 +1,113 @@
+
 <!DOCTYPE html>
 <html lang="en" class="h-full bg-slate-50">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sign up | BloodConnect Alert</title>
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="js/tailwind-config.js"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style> body { font-family: 'Inter', sans-serif; } h1, h2, h3 { font-family: 'Poppins', sans-serif; } </style>
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+  </style>
 </head>
+
 <body class="text-slate-800 bg-slate-50 antialiased">
+
   <main class="max-w-md mx-auto px-4 py-10">
+
     <div class="text-center mb-6">
       <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-800 text-white text-xl">
         <i class="fa-solid fa-droplet"></i>
       </div>
-      <h1 class="text-2xl font-bold text-slate-900 mt-3">Create your account</h1>
+
+      <h1 class="text-2xl font-bold text-slate-900 mt-3">
+        Create your account
+      </h1>
+
       <p class="text-sm text-slate-500 mt-1">BloodConnect Alert</p>
     </div>
 
-    <form id="signup-form" class="bg-white rounded-xl border border-slate-200 p-6 space-y-4" novalidate>
+    <form id="signup-form"
+          class="bg-white rounded-xl border border-slate-200 p-6 space-y-4"
+          novalidate>
+
       <div>
         <label for="full-name" class="block text-sm font-medium mb-1">Full name</label>
-        <input id="full-name" type="text" autocomplete="name"
+        <input id="full-name" type="text" autocomplete="name" required
                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
       </div>
+
       <div>
         <label for="email" class="block text-sm font-medium mb-1">Email</label>
-        <input id="email" type="email" autocomplete="email"
+        <input id="email" type="email" autocomplete="email" required
                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
       </div>
+
       <div>
         <label for="password" class="block text-sm font-medium mb-1">Password</label>
-        <input id="password" type="password" autocomplete="new-password"
+        <input id="password" type="password" autocomplete="new-password" required
                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
         <p class="text-xs text-slate-500 mt-1">At least 8 characters.</p>
       </div>
+
       <div>
         <label for="role" class="block text-sm font-medium mb-1">I am a</label>
-        <select id="role" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+        <select id="role"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
           <option value="Donor">Donor</option>
           <option value="Requester">Requester (patient or family)</option>
           <option value="Hospital">Hospital</option>
           <option value="Blood Bank">Blood Bank</option>
         </select>
       </div>
+
       <p id="form-message" class="text-sm hidden" role="alert"></p>
 
       <button id="signup-btn" type="submit"
               class="w-full rounded-lg bg-brand-800 text-white py-2.5 text-sm font-semibold hover:opacity-90 disabled:opacity-50">
         Sign up
-        <p class="text-sm text-center text-slate-500">
-  Already have an account? <a href="login.html" class="text-brand-800 font-medium hover:underline">Sign in</a>
-</p>
       </button>
+
     </form>
+
+    <p class="text-sm text-center text-slate-500 mt-5">
+      Already have an account?
+      <a href="login.html" class="text-brand-800 font-medium hover:underline">Sign in</a>
+    </p>
+
+    <p class="text-center mt-5">
+      <a href="index.html" class="text-sm text-slate-500 hover:text-brand-800">
+        <i class="fa-solid fa-arrow-left mr-1"></i> Back to home
+      </a>
+    </p>
+
   </main>
+
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const selectedRole = params.get("role");
+
+    const roleAliases = {
+      donor: "Donor",
+      requester: "Requester",
+      hospital: "Hospital",
+      bank: "Blood Bank",
+      blood_bank: "Blood Bank"
+    };
+
+    if (roleAliases[selectedRole]) {
+      document.getElementById("role").value = roleAliases[selectedRole];
+    }
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/supabase-config.js"></script>

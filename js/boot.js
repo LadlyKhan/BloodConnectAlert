@@ -24,8 +24,7 @@ window.BCBoot = {
 
     BC.renderShell({
       role: profile.key,
-      page: opts.page || profile.key + "-home",
-      userName: profile.full_name
+page: opts.page || (profile.key === "blood_bank" ? "bank-home" : profile.key + "-home"),      userName: profile.full_name
     });
 
     return profile;
