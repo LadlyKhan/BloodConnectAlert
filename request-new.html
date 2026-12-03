@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Blood Request | BloodConnect Alert</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="text-slate-800 bg-slate-50 antialiased">
+
+<main id="main" class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+
+  <section class="mb-7">
+    <p class="text-sm font-semibold text-brand-800 mb-1">REQUESTER PORTAL</p>
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+      Create Blood Request
+    </h1>
+    <p class="text-sm text-slate-500 mt-2">
+      Submit an emergency request for verification and donor matching.
+    </p>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7">
+
+    <form id="blood-request-form" class="space-y-6">
+
+      <div>
+        <h2 class="font-bold text-slate-900 mb-4">Blood Requirement</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="blood-group">
+              Blood Group *
+            </label>
+            <select id="blood-group" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+              <option value="">Select blood group</option>
+              <option>O-</option>
+              <option>O+</option>
+              <option>A-</option>
+              <option>A+</option>
+              <option>B-</option>
+              <option>B+</option>
+              <option>AB-</option>
+              <option>AB+</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="quantity">
+              Quantity *
+            </label>
+            <input id="quantity" type="number" min="1" max="100"
+              required placeholder="e.g. 2"
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="quantity-unit">
+              Quantity Unit
+            </label>
+            <select id="quantity-unit"
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+              <option value="Units">Units</option>
+              <option value="Bags">Bags</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="urgency">
+              Urgency *
+            </label>
+            <select id="urgency" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+              <option value="">Select urgency</option>
+              <option value="Critical">Critical</option>
+              <option value="Urgent">Urgent</option>
+              <option value="Normal">Normal</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="required-at">
+              Required Date & Time *
+            </label>
+            <input id="required-at" type="datetime-local" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="patient-reference">
+              Patient Reference
+            </label>
+            <input id="patient-reference" type="text" maxlength="100"
+              placeholder="Optional reference"
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100 pt-6">
+        <h2 class="font-bold text-slate-900 mb-4">Hospital / Collection Location</h2>
+
+        <div class="space-y-4">
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="facility-name">
+              Hospital or Facility Name
+            </label>
+            <input id="facility-name" type="text" maxlength="150"
+              placeholder="Enter facility name"
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium mb-2" for="address">
+              Full Address *
+            </label>
+            <textarea id="address" required rows="2" maxlength="500"
+              placeholder="Enter hospital address and area"
+              class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-sm font-medium mb-2" for="latitude">
+                Latitude *
+              </label>
+              <input id="latitude" type="number" step="any"
+                min="-90" max="90" required placeholder="e.g. 23.7389"
+                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium mb-2" for="longitude">
+                Longitude *
+              </label>
+              <input id="longitude" type="number" step="any"
+                min="-180" max="180" required placeholder="e.g. 90.3958"
+                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500">
+            Coordinates are required for nearby donor matching. Use the actual
+            collection location for real requests.
+          </p>
+
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100 pt-6">
+        <h2 class="font-bold text-slate-900 mb-4">Requester Contact</h2>
+
+        <div>
+          <label class="block text-sm font-medium mb-2" for="requester-contact">
+            Contact Number *
+          </label>
+          <input id="requester-contact" type="tel" required maxlength="30"
+            placeholder="Enter a contact number"
+            class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+        </div>
+      </div>
+
+      <p id="request-message" class="text-sm" role="status"></p>
+
+      <button id="submit-request" type="submit"
+        class="w-full sm:w-auto px-6 py-3 rounded-lg bg-brand-800 text-white font-semibold text-sm hover:bg-brand-900 disabled:opacity-50">
+        <i class="fa-solid fa-paper-plane mr-2"></i>
+        Submit Blood Request
+      </button>
+
+    </form>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/session.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/request-new.js"></script>
+
+</body>
+</html>

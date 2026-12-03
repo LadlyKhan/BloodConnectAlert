@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor History | BloodConnect Alert</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, sans-serif; }
+    h1, h2 { font-family: Poppins, sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+    <section class="mb-8">
+      <p class="text-sm font-semibold text-brand-800 mb-1">DONOR PORTAL</p>
+      <h1 class="text-3xl font-bold text-slate-900">My History</h1>
+      <p class="text-sm text-slate-500 mt-2">
+        Review your previous blood request alerts and responses.
+      </p>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-3 mb-5">
+        <div>
+          <h2 class="text-lg font-bold">Previous Alerts</h2>
+          <p class="text-sm text-slate-500 mt-1">Your recorded alert responses.</p>
+        </div>
+        <button id="refresh-history"
+          class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold hover:bg-slate-50">
+          <i class="fa-solid fa-rotate-right mr-2"></i>Refresh
+        </button>
+      </div>
+
+      <p id="history-message" class="text-sm mb-4" role="status"></p>
+      <div id="history-list" class="space-y-4">
+        <p class="text-center py-10 text-slate-400">Loading history...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/donor-history.js"></script>
+</body>
+</html>

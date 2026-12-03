@@ -1,9 +1,5 @@
 
 window.BCBoot = {
-  // protect: true redirects signed-out visitors to login.html
-  // roles: restricts access to selected roles
-  // page: controls the active navigation highlight
-
   async start(opts = {}) {
     const profile = await BCSession.getProfile();
 
@@ -24,7 +20,12 @@ window.BCBoot = {
 
     BC.renderShell({
       role: profile.key,
-page: opts.page || (profile.key === "blood_bank" ? "bank-home" : profile.key + "-home"),      userName: profile.full_name
+      page: opts.page || (
+        profile.key === "blood_bank"
+          ? "bank-home"
+          : profile.key + "-home"
+      ),
+      userName: profile.full_name
     });
 
     return profile;

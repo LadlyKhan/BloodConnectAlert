@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard | BloodConnect Alert</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="text-slate-800 bg-slate-50 antialiased">
+
+  <main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <section id="alerts" class="mb-8">
+      <p class="text-sm font-semibold text-brand-800 mb-1">
+        DONOR PORTAL
+      </p>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+        My Blood Alerts
+      </h1>
+
+      <p class="text-sm text-slate-500 mt-2">
+        View emergency blood requests sent to you and respond when available.
+      </p>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5">
+        <p class="text-sm text-slate-500">My blood group</p>
+        <p id="donor-blood-group"
+           class="text-3xl font-bold text-slate-900 mt-3">—</p>
+      </article>
+
+      <article class="bg-white border border-slate-200 rounded-xl p-5">
+        <p class="text-sm text-slate-500">Pending alerts</p>
+        <p id="pending-alert-count"
+           class="text-3xl font-bold text-slate-900 mt-3">—</p>
+      </article>
+
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">
+            Emergency Requests
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Your personal donor alert inbox.
+          </p>
+        </div>
+
+        <button id="refresh-alerts"
+          class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold hover:bg-slate-50">
+          <i class="fa-solid fa-rotate-right mr-2"></i>
+          Refresh
+        </button>
+      </div>
+
+      <p id="donor-message" class="text-sm mb-4" role="status"></p>
+
+      <div id="donor-alert-list" class="space-y-4">
+        <p class="text-center py-10 text-slate-400">
+          Loading your alerts...
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/donor.js"></script>
+
+</body>
+</html>

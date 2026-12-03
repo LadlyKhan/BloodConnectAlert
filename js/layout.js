@@ -9,15 +9,27 @@
 
   // Each link: [page key, label, Font Awesome icon]. A key may end in #section.
   const NAV = {
-    donor: { home: "donor-home", main: [
-      ["donor-home", "Home", "fa-house"], ["donor-alerts", "Alerts", "fa-bell"],
-      ["donor-profile", "Profile", "fa-user"], ["donor-history", "History", "fa-clock-rotate-left"]] },
+   donor: {
+  home: "donor-home",
+  main: [
+    ["donor-home", "Home", "fa-house"],
+    ["donor-home#alerts", "Alerts", "fa-bell"],
+    ["donor-profile", "Profile", "fa-user"],
+    ["donor-history", "History", "fa-clock-rotate-left"]
+  ]
+},
     requester: { home: "requester-home", main: [
       ["requester-home", "Home", "fa-house"], ["request-new", "New request", "fa-circle-plus"],
       ["requester-home#my", "My requests", "fa-list"]] },
-    verifier: { home: "verifier-home", main: [
-      ["verifier-home", "Queue", "fa-inbox"], ["verifier-home#active", "Active requests", "fa-list-check"],
-      ["matching", "Matching", "fa-users"], ["shortage-dashboard", "Dashboard", "fa-chart-column"]] },
+    verifier: {
+  home: "verifier-home",
+  main: [
+    ["verifier-home#queue", "Queue", "fa-inbox"],
+    ["verifier-home#active", "Active Requests", "fa-list-check"],
+    ["verifier-home#matching", "Matching", "fa-users"],
+    ["verifier-home#dashboard", "Dashboard", "fa-chart-column"]
+  ]
+},
     
 hospital: { home: "hospital-home", main: [
   ["hospital-home", "Home", "fa-house"],

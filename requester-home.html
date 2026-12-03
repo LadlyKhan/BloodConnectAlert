@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requester Dashboard | BloodConnect Alert</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="text-slate-800 bg-slate-50 antialiased">
+
+<main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+  <section class="mb-8">
+    <p class="text-sm font-semibold text-brand-800 mb-1">REQUESTER PORTAL</p>
+    <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+      Welcome, <span id="requester-name">Requester</span>
+    </h1>
+    <p class="text-sm text-slate-500 mt-2">
+      Track your blood requests and monitor their progress.
+    </p>
+
+    <a href="request-new.html"
+       class="inline-flex items-center gap-2 mt-5 px-5 py-3 rounded-lg bg-brand-800 text-white text-sm font-semibold hover:bg-brand-900">
+      <i class="fa-solid fa-plus"></i>
+      Create New Request
+    </a>
+  </section>
+
+  <!-- REQUEST SUMMARY -->
+  <section class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+
+    <article class="bg-white border border-slate-200 rounded-xl p-5">
+      <p class="text-sm text-slate-500">Total Requests</p>
+      <p id="total-requests" class="text-3xl font-bold text-slate-900 mt-3">—</p>
+    </article>
+
+    <article class="bg-white border border-slate-200 rounded-xl p-5">
+      <p class="text-sm text-slate-500">Pending Review</p>
+      <p id="pending-requests" class="text-3xl font-bold text-amber-600 mt-3">—</p>
+    </article>
+
+    <article class="bg-white border border-slate-200 rounded-xl p-5">
+      <p class="text-sm text-slate-500">Active Requests</p>
+      <p id="active-requests" class="text-3xl font-bold text-green-700 mt-3">—</p>
+    </article>
+
+  </section>
+
+  <!-- MY REQUESTS -->
+  <section id="my" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 scroll-mt-24">
+
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">My Blood Requests</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          View the requests submitted through your account.
+        </p>
+      </div>
+
+      <button id="refresh-requests"
+        class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold hover:bg-slate-50">
+        <i class="fa-solid fa-rotate-right mr-2"></i>
+        Refresh
+      </button>
+    </div>
+
+    <p id="requester-message" class="text-sm mb-4" role="status"></p>
+
+    <div id="my-requests-container" class="space-y-4">
+      <p class="text-center py-8 text-slate-400">Loading your requests...</p>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/session.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/requester-home.js"></script>
+
+</body>
+</html>

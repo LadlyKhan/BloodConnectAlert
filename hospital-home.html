@@ -450,11 +450,9 @@ function showInquiryMessage(message, isError = false) {
 
 async function loadApprovedBanks() {
   const { data, error } = await supabaseClient
-    .from("facilities")
-    .select("id, name")
-    .eq("facility_type", "Blood Bank")
-    .eq("verification_status", "Approved")
-    .order("name");
+    .rpc("get_approved_blood_banks");
+
+  console.log("Approved Blood Banks query:", { data, error });
 
   bankSelect.replaceChildren();
 
@@ -476,7 +474,7 @@ async function loadApprovedBanks() {
   }
 }
 
-await loadApprovedBanks();
+loadApprovedBanks();
 
 inquiryForm.addEventListener("submit", async (event) => {
   event.preventDefault();
