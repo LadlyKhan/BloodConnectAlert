@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital Inquiries | BloodConnect Alert</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+    .dashboard-card {
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .dashboard-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 9999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body class="min-h-full bg-slate-50 text-slate-800 antialiased">
+
+<main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+
+  <!-- Page heading -->
+  <section class="mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-brand-800 uppercase mb-2">
+          Blood Bank Portal
+        </p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">
+          Hospital Inquiries
+        </h1>
+        <p class="mt-2 text-sm text-slate-500 max-w-xl">
+          View blood availability inquiries submitted by hospitals to your blood bank.
+        </p>
+      </div>
+
+      <a href="bank-home.html"
+         class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition shadow-sm">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to dashboard
+      </a>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="mb-8">
+    <div class="flex items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900">Inquiry overview</h2>
+        <p class="text-sm text-slate-500 mt-1">Summary of inquiries received by your facility.</p>
+      </div>
+      <span class="text-xs text-slate-400">
+        <i class="fa-regular fa-clock mr-1"></i>
+        Live database records
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Total inquiries</span>
+          <span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+            <i class="fa-solid fa-inbox"></i>
+          </span>
+        </div>
+        <p id="total-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p class="text-xs text-slate-400 mt-1">All received inquiries</p>
+      </article>
+
+      <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Pending</span>
+          <span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+            <i class="fa-solid fa-hourglass-half"></i>
+          </span>
+        </div>
+        <p id="pending-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p class="text-xs text-slate-400 mt-1">Awaiting response</p>
+      </article>
+
+      <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Available</span>
+          <span class="w-10 h-10 rounded-xl bg-green-50 text-green-700 flex items-center justify-center">
+            <i class="fa-solid fa-circle-check"></i>
+          </span>
+        </div>
+        <p id="available-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p class="text-xs text-slate-400 mt-1">Marked available</p>
+      </article>
+
+      <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-500">Unavailable</span>
+          <span class="w-10 h-10 rounded-xl bg-red-50 text-red-700 flex items-center justify-center">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </span>
+        </div>
+        <p id="unavailable-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p class="text-xs text-slate-400 mt-1">Marked unavailable</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Inquiry list -->
+  <section class="mb-7 bg-white border border-slate-200 rounded-2xl overflow-hidden">
+    <div class="p-5 sm:p-6 border-b border-slate-100">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <h2 class="font-bold text-lg text-slate-900">Received inquiries</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Search and filter inquiries sent to your blood bank.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <label class="relative">
+            <span class="sr-only">Search inquiries</span>
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input id="inquiry-search" type="search" placeholder="Search blood group or hospital ID"
+              class="w-full sm:w-64 pl-9 pr-3 py-2.5 border border-slate-200 rounded-lg text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-800/20 focus:border-brand-800">
+          </label>
+
+          <label>
+            <span class="sr-only">Filter by status</span>
+            <select id="status-filter"
+              class="w-full sm:w-40 px-3 py-2.5 border border-slate-200 rounded-lg text-sm text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-brand-800/20 focus:border-brand-800">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="available">Available</option>
+              <option value="unavailable">Unavailable</option>
+            </select>
+          </label>
+
+          <button id="refresh-inquiries" type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-brand-800 text-white text-sm font-semibold hover:bg-brand-900 transition shadow-sm">
+            <i class="fa-solid fa-rotate"></i>
+            Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="inquiry-message" class="hidden mx-5 mt-5 px-4 py-3 rounded-lg text-sm" role="status" aria-live="polite"></div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[760px] text-left">
+        <thead class="bg-slate-50 border-b border-slate-100">
+          <tr class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+            <th class="px-5 py-3.5">Hospital reference</th>
+            <th class="px-5 py-3.5">Blood group</th>
+            <th class="px-5 py-3.5">Quantity</th>
+            <th class="px-5 py-3.5">Status</th>
+            <th class="px-5 py-3.5">Submitted</th>
+            <th class="px-5 py-3.5">Response time</th>
+          </tr>
+        </thead>
+        <tbody id="inquiry-table-body" class="divide-y divide-slate-100">
+          <tr>
+            <td colspan="6" class="px-5 py-12 text-center text-sm text-slate-400">
+              <i class="fa-solid fa-spinner fa-spin mr-2"></i>
+              Loading inquiries...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="px-5 py-3 bg-slate-50 border-t border-slate-100">
+      <p class="text-xs text-slate-500">
+        <i class="fa-solid fa-circle-info mr-1"></i>
+        Inquiry responses do not reserve or transfer blood stock. Actual arrangements must be confirmed directly.
+      </p>
+    </div>
+  </section>
+
+  <footer class="pt-2 pb-3 text-center">
+    <p class="text-xs text-slate-400">BloodConnect Alert · Blood Bank Portal</p>
+    <p class="text-xs text-slate-400 mt-1">Demonstration platform. Inquiry records are limited to your facility.</p>
+  </footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/session.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/boot.js"></script>
+<script>
+  BCBoot.start({
+    protect: true,
+    roles: ["blood_bank"],
+    page: "inquiry-inbox"
+  });
+</script>
+<script src="js/inquiry-inbox.js"></script>
+
+</body>
+</html>

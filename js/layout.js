@@ -37,9 +37,19 @@ hospital: { home: "hospital-home", main: [
   ["hospital-home#inquiries", "Inquiries", "fa-comments"]
 ] },
 
-blood_bank: { home: "bank-home", main: [      ["bank-home", "Home", "fa-house"], ["donations", "Donations", "fa-droplet"],
-      ["inventory", "Inventory", "fa-box-archive"], ["inquiry-inbox", "Inquiries", "fa-envelope-open-text"]],
-      more: [["thresholds", "Thresholds", "fa-sliders"], ["shortage-dashboard", "Dashboard", "fa-chart-column"]] },
+blood_bank: {
+  home: "bank-home",
+  main: [
+    ["bank-home", "Home", "fa-house"],
+    ["donations", "Donations", "fa-droplet"],
+    ["inventory", "Inventory", "fa-box-archive"],
+    ["inquiry-inbox", "Inquiries", "fa-envelope-open-text"]
+  ],
+  more: [
+    ["thresholds", "Thresholds", "fa-sliders"],
+    ["shortage-dashboard", "Shortage Dashboard", "fa-chart-column"]
+  ]
+},
     admin: { home: "admin-home", main: [
       ["admin-home", "Home", "fa-house"], ["users", "Users", "fa-users"],
       ["facilities", "Facilities", "fa-hospital"], ["audit-log", "Audit", "fa-clipboard-list"]],

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donations | BloodConnect Alert</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+    .dashboard-card { transition: transform .2s ease, box-shadow .2s ease; }
+    .dashboard-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(15,23,42,.06); }
+  </style>
+</head>
+<body class="min-h-full bg-slate-50 text-slate-800 antialiased">
+<main id="main" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+  <section class="mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold tracking-widest text-brand-800 uppercase mb-2">Blood Bank Portal</p>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Donation Records</h1>
+        <p class="mt-2 text-sm text-slate-500 max-w-xl">Review donation activity recorded for your blood bank.</p>
+      </div>
+      <a href="bank-home.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 transition">
+        <i class="fa-solid fa-arrow-left"></i> Back to dashboard
+      </a>
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-7">
+    <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+      <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">Total donations</span><span class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-list-check"></i></span></div>
+      <p id="total-count" class="mt-4 text-3xl font-bold text-slate-900">—</p>
+    </article>
+    <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+      <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">Scheduled</span><span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center"><i class="fa-regular fa-calendar"></i></span></div>
+      <p id="scheduled-count" class="mt-4 text-3xl font-bold text-slate-900">—</p>
+    </article>
+    <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+      <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">Completed</span><span class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-check-circle"></i></span></div>
+      <p id="completed-count" class="mt-4 text-3xl font-bold text-slate-900">—</p>
+    </article>
+    <article class="dashboard-card bg-white border border-slate-200 rounded-2xl p-5">
+      <div class="flex items-center justify-between"><span class="text-sm font-medium text-slate-500">Other statuses</span><span class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-ellipsis"></i></span></div>
+      <p id="other-count" class="mt-4 text-3xl font-bold text-slate-900">—</p>
+    </article>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+    <div class="p-5 sm:p-6 border-b border-slate-100">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div><h2 class="font-bold text-slate-900">All donation records</h2><p class="text-sm text-slate-500 mt-1">Records belonging to your approved Blood Bank facility.</p></div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="donation-search" type="search" placeholder="Search donation code or donor ID" class="w-full sm:w-64 px-3 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-700">
+          <select id="status-filter" class="px-3 py-2.5 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand-700">
+            <option value="all">All statuses</option>
+            <option value="scheduled">Scheduled</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button id="refresh-donations" type="button" class="px-4 py-2.5 rounded-lg bg-brand-800 text-white text-sm font-semibold hover:bg-brand-900"><i class="fa-solid fa-rotate mr-1"></i> Refresh</button>
+        </div>
+      </div>
+    </div>
+    <div id="donation-message" class="hidden mx-5 mt-5 p-3 rounded-lg text-sm" role="status"></div>
+    <div class="overflow-x-auto">
+      <table class="min-w-full text-sm">
+        <thead class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
+          <tr>
+            <th class="text-left px-5 py-3 font-semibold">Donation code</th>
+            <th class="text-left px-5 py-3 font-semibold">Donor reference</th>
+            <th class="text-left px-5 py-3 font-semibold">Progress</th>
+            <th class="text-left px-5 py-3 font-semibold">Outcome</th>
+            <th class="text-left px-5 py-3 font-semibold">Donation date</th>
+            <th class="text-left px-5 py-3 font-semibold">Recorded</th>
+          </tr>
+        </thead>
+        <tbody id="donation-table-body" class="divide-y divide-slate-100">
+          <tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">Loading donation records…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="donation-empty" class="hidden px-5 py-10 text-center">
+      <div class="mx-auto w-12 h-12 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-droplet text-lg"></i></div>
+      <p class="mt-3 font-semibold text-slate-800">No donation records found</p>
+      <p class="mt-1 text-sm text-slate-500">Donation records for this facility will appear here when available.</p>
+    </div>
+    <div class="px-5 py-3 border-t border-slate-100 text-xs text-slate-400">This page displays existing donation records. It does not create or change donation records.</div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/session.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/boot.js"></script>
+<script>
+  BCBoot.start({ protect: true, roles: ["blood_bank"], page: "donations" });
+</script>
+<script src="js/donations.js"></script>
+</body>
+</html>

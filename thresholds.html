@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock Thresholds | BloodConnect Alert</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+
+<body class="min-h-full text-slate-800">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+
+    <div class="mb-8">
+      <p class="text-sm font-semibold text-red-700 mb-1">BLOOD BANK MANAGEMENT</p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-slate-900">Stock Thresholds</h1>
+      <p class="text-slate-500 mt-2">
+        Set minimum stock levels for each blood group to identify potential shortages.
+      </p>
+    </div>
+
+    <div id="threshold-message" class="hidden mb-6 rounded-xl border p-4 text-sm"
+      role="status" aria-live="polite"></div>
+
+    <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-7">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-red-50 text-red-700 flex items-center justify-center">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-lg">Minimum Stock Settings</h2>
+          <p class="text-sm text-slate-500">Quantities are measured in blood units.</p>
+        </div>
+      </div>
+
+      <div id="threshold-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <p class="text-sm text-slate-500">Loading threshold settings...</p>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <p class="text-xs text-slate-500">
+          Save each blood group's minimum quantity individually.
+        </p>
+        <button id="save-thresholds"
+          class="px-5 py-3 rounded-xl bg-red-700 text-white font-semibold hover:bg-red-800 transition disabled:opacity-50">
+          <i class="fa-solid fa-floppy-disk mr-2"></i>Save Thresholds
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/boot.js"></script>
+
+  <script>
+    BCBoot.start({
+      protect: true,
+      roles: ["blood_bank"],
+      page: "thresholds"
+    });
+  </script>
+
+  <script src="js/thresholds.js"></script>
+</body>
+</html>
