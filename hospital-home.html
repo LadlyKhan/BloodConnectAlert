@@ -50,22 +50,22 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
 
       <article class="bg-white border border-slate-200 rounded-xl p-5">
-  <div class="flex items-center justify-between">
-    <p class="text-sm text-slate-500">My inquiries</p>
-    <i class="fa-solid fa-comments text-brand-800"></i>
-  </div>
-  <p id="inquiry-total-count" class="text-2xl font-bold text-slate-900 mt-3">—</p>
-  <p class="text-xs text-slate-400 mt-1">Total submitted inquiries</p>
-</article>
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-slate-500">My inquiries</p>
+          <i class="fa-solid fa-comments text-brand-800"></i>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-1">Inquiry data not connected yet</p>
+      </article>
 
-<article class="bg-white border border-slate-200 rounded-xl p-5">
-  <div class="flex items-center justify-between">
-    <p class="text-sm text-slate-500">Pending responses</p>
-    <i class="fa-solid fa-clock text-amber-600"></i>
-  </div>
-  <p id="inquiry-pending-count" class="text-2xl font-bold text-slate-900 mt-3">—</p>
-  <p class="text-xs text-slate-400 mt-1">Awaiting blood bank responses</p>
-</article>
+      <article class="bg-white border border-slate-200 rounded-xl p-5">
+        <div class="flex items-center justify-between">
+          <p class="text-sm text-slate-500">Pending responses</p>
+          <i class="fa-solid fa-clock text-amber-600"></i>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-1">Inquiry data not connected yet</p>
+      </article>
 
       <article class="bg-white border border-slate-200 rounded-xl p-5">
   <div class="flex items-center justify-between">
@@ -154,21 +154,6 @@
               <option>O-</option>
             </select>
           </div>
-
-          <div>
-            <label for="component" class="block text-sm font-medium text-slate-700 mb-1">
-              Blood component
-            </label>
-            <select id="component"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm bg-white">
-              <option value="">Any component</option>
-              <option value="Whole Blood">Whole Blood</option>
-              <option value="Packed Red Blood Cells">Packed Red Blood Cells</option>
-              <option value="Platelets">Platelets</option>
-              <option value="Plasma">Plasma</option>
-            </select>
-          </div>
-
           <div>
             <label for="quantity" class="block text-sm font-medium text-slate-700 mb-1">
               Required units
@@ -266,305 +251,7 @@
   <script src="js/layout.js"></script>
   <script src="js/boot.js"></script>
 
-  <script>
-    (async function () {
-      const profile = await BCBoot.start({
-        protect: true,
-        roles: ["hospital"],
-        page: "hospital-home"
-      });
-
-      if (!profile) return;
-      // Load the signed-in hospital's facility verification status.
-async function loadFacilityStatus() {
-  const statusElement = document.getElementById("facility-status");
-  const descriptionElement = document.getElementById("facility-status-description");
-
-  const session = await BCSession.getSession();
-
-  if (!session) {
-    statusElement.textContent = "Unavailable";
-    descriptionElement.textContent = "Please sign in again.";
-    return;
-  }
-
-  const { data, error } = await supabaseClient
-    .from("facilities")
-    .select("name, verification_status")
-    .eq("owner_profile_id", session.user.id)
-    .eq("facility_type", "Hospital")
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-
-  if (error) {
-    console.error("Facility status error:", error);
-    statusElement.textContent = "Could not load";
-    descriptionElement.textContent = error.message;
-    return;
-  }
-
-  if (!data) {
-    statusElement.textContent = "Not registered";
-    descriptionElement.textContent = "Register your hospital facility first.";
-    return;
-  }
-
-  statusElement.textContent = data.verification_status;
-
-  const descriptions = {
-    Pending: "Your hospital is awaiting verification.",
-    Approved: "Your hospital facility is verified.",
-    Rejected: "Your hospital registration was rejected.",
-    Suspended: "Your hospital facility is suspended."
-  };
-
-  descriptionElement.textContent =
-    descriptions[data.verification_status] || "Facility status retrieved.";
-}
-
-await loadFacilityStatus();
-
-// Load inquiry history belonging to this hospital.
-async function loadInquiries() {
-  const container = document.getElementById("inquiry-list");
-
-  container.textContent = "Loading your inquiries...";
-
-  const session = await BCSession.getSession();
-
-  if (!session) {
-    container.textContent = "Please sign in again.";
-    return;
-  }
-
-  const { data: facility, error: facilityError } = await supabaseClient
-    .from("facilities")
-    .select("id")
-    .eq("owner_profile_id", session.user.id)
-    .eq("facility_type", "Hospital")
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-
-  if (facilityError) {
-    console.error("Hospital facility lookup failed:", facilityError);
-    container.textContent = "Could not load your hospital facility.";
-    return;
-  }
-
-  if (!facility) {
-    container.textContent = "No registered hospital facility found.";
-    return;
-  }
-
-  const { data: inquiries, error } = await supabaseClient
-    .from("inquiries")
-    .select("id, blood_group, quantity, status, response_time, created_at")
-    .eq("hospital_facility_id", facility.id)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    console.error("Inquiry history failed:", error);
-    container.textContent = "Could not load inquiries: " + error.message;
-    return;
-  }
-
-  
-  // Update Hospital inquiry overview statistics.
-const inquiryRows = inquiries || [];
-
-document.getElementById("inquiry-total-count").textContent =
-  inquiryRows.length;
-
-document.getElementById("inquiry-pending-count").textContent =
-  inquiryRows.filter(
-    item => String(item.status || "").toLowerCase() === "pending"
-  ).length;
-  container.replaceChildren();
-
-  if (!inquiries || inquiries.length === 0) {
-    const heading = document.createElement("p");
-    heading.className = "font-semibold text-slate-700";
-    heading.textContent = "No inquiries yet";
-
-    const description = document.createElement("p");
-    description.className = "text-xs text-slate-500 mt-2";
-    description.textContent =
-      "Your submitted blood availability inquiries will appear here.";
-
-    container.append(heading, description);
-    return;
-  }
-
-  const heading = document.createElement("p");
-  heading.className = "text-sm font-semibold text-slate-700 mb-4";
-  heading.textContent = inquiries.length + " inquiry record(s)";
-  container.appendChild(heading);
-
-  inquiries.forEach((item) => {
-    const card = document.createElement("div");
-    card.className =
-      "border border-slate-200 rounded-lg p-4 mb-3 text-left";
-
-    const title = document.createElement("p");
-    title.className = "font-semibold text-slate-900";
-    title.textContent =
-      item.blood_group + " · " + item.quantity + " unit(s)";
-
-    const status = document.createElement("span");
-    const statusStyles = {
-      Pending: "bg-amber-100 text-amber-800",
-      Available: "bg-green-100 text-green-800",
-      Unavailable: "bg-red-100 text-red-800"
-    };
-
-    status.className =
-      "inline-block mt-2 px-2.5 py-1 rounded-full text-xs font-semibold " +
-      (statusStyles[item.status] || "bg-slate-100 text-slate-700");
-
-    status.textContent = item.status || "Unknown";
-
-    const date = document.createElement("p");
-    date.className = "text-xs text-slate-500 mt-2";
-    date.textContent = item.created_at
-      ? "Submitted: " + new Date(item.created_at).toLocaleString()
-      : "Submission date unavailable";
-
-    card.append(title, status, date);
-
-    if (item.response_time) {
-      const response = document.createElement("p");
-      response.className = "text-xs text-slate-500 mt-1";
-      response.textContent =
-        "Response recorded: " +
-        new Date(item.response_time).toLocaleString();
-      card.appendChild(response);
-    }
-
-    container.appendChild(card);
-  });
-}
-
-await loadInquiries();
-
-const inquiryForm = document.getElementById("inquiry-form");
-const bankSelect = document.getElementById("inquiry-bank");
-const inquiryMessage = document.getElementById("inquiry-message");
-const inquiryButton = document.getElementById("inquiry-submit");
-
-function showInquiryMessage(message, isError = false) {
-  inquiryMessage.textContent = message;
-  inquiryMessage.className = "text-sm " +
-    (isError ? "text-red-700" : "text-green-700");
-}
-
-async function loadApprovedBanks() {
-  const { data, error } = await supabaseClient
-    .rpc("get_approved_blood_banks");
-
-  console.log("Approved Blood Banks query:", { data, error });
-
-  bankSelect.replaceChildren();
-
-  if (error) {
-    console.error("Blood Bank loading failed:", error);
-    bankSelect.add(new Option("Could not load Blood Banks", ""));
-    showInquiryMessage("Could not load approved Blood Banks: " + error.message, true);
-    return;
-  }
-
-  bankSelect.add(new Option("Select a Blood Bank", ""));
-
-  (data || []).forEach(bank => {
-    bankSelect.add(new Option(bank.name, bank.id));
-  });
-
-  if (!data || data.length === 0) {
-    bankSelect.add(new Option("No approved Blood Banks available", ""));
-  }
-}
-
-loadApprovedBanks();
-
-inquiryForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const bankId = bankSelect.value;
-  const bloodGroup = document.getElementById("inquiry-group").value;
-  const quantity = Number(document.getElementById("inquiry-quantity").value);
-
-  if (!bankId || !bloodGroup || !Number.isInteger(quantity) || quantity < 1) {
-    showInquiryMessage("Please complete all fields correctly.", true);
-    return;
-  }
-
-  inquiryButton.disabled = true;
-  inquiryButton.textContent = "Submitting...";
-
-  try {
-    const session = await BCSession.getSession();
-
-    if (!session) {
-      throw new Error("Your session has expired. Please sign in again.");
-    }
-
-    const { data: hospital, error: hospitalError } = await supabaseClient
-      .from("facilities")
-      .select("id")
-      .eq("owner_profile_id", session.user.id)
-      .eq("facility_type", "Hospital")
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle();
-
-    if (hospitalError) throw hospitalError;
-    if (!hospital) throw new Error("Your Hospital facility was not found.");
-
-    const { error: insertError } = await supabaseClient
-      .from("inquiries")
-      .insert({
-        hospital_facility_id: hospital.id,
-        blood_bank_facility_id: bankId,
-        blood_group: bloodGroup,
-        quantity: quantity
-      });
-
-    if (insertError) throw insertError;
-
-    showInquiryMessage("Inquiry submitted successfully. Status: Pending.");
-    inquiryForm.reset();
-
-    await loadInquiries();
-
-  } catch (error) {
-    console.error("Inquiry submission failed:", error);
-    showInquiryMessage("Submission failed: " + error.message, true);
-  } finally {
-    inquiryButton.disabled = false;
-    inquiryButton.textContent = "Submit inquiry";
-  }
-});
-
-
-
-      // The search interface is prepared, but real stock lookup
-      // will be connected to the approved inventory workflow.
-      const form = document.getElementById("stock-search-form");
-      const message = document.getElementById("search-message");
-      const results = document.getElementById("search-results");
-
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-
-        message.className = "mt-5 rounded-lg bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800";
-        message.textContent =
-          "Stock search is not connected to the live inventory yet. No availability has been confirmed.";
-
-        results.classList.add("hidden");
-      });
-    })();
-  </script>
+  <script src="js/hospital-home.js"></script>
 
 </body>
 </html>

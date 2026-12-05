@@ -62,6 +62,7 @@ async function loadShortageDashboard() {
     const now = new Date();
 
     const validUnits = (unitsResult.data || []).filter(unit => {
+      if (unit.unit_status !== "Available") return false;
       if (!unit.expiry_date) return true;
       return new Date(unit.expiry_date) >= now;
     });

@@ -138,30 +138,51 @@
               class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm"></textarea>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-sm font-medium mb-2" for="latitude">
-                Latitude *
-              </label>
-              <input id="latitude" type="number" step="any"
-                min="-90" max="90" required placeholder="e.g. 23.7389"
-                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div>
+                <p class="text-sm font-semibold text-slate-800">Set the request location</p>
+                <p class="text-xs text-slate-500 mt-1">
+                  Use your browser's location permission to fill the coordinates automatically.
+                </p>
+              </div>
+              <button id="use-current-location" type="button"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-brand-800 text-brand-800 text-sm font-semibold hover:bg-brand-50 disabled:opacity-50">
+                <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                Use My Current Location
+              </button>
             </div>
 
-            <div>
-              <label class="block text-sm font-medium mb-2" for="longitude">
-                Longitude *
-              </label>
-              <input id="longitude" type="number" step="any"
-                min="-180" max="180" required placeholder="e.g. 90.3958"
-                class="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm">
+            <p id="location-message" class="text-xs text-slate-600" role="status" aria-live="polite">
+              Location not set yet. Press the button and allow location access when your browser asks.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-medium mb-2" for="latitude">
+                  Latitude
+                </label>
+                <input id="latitude" type="number" step="any" min="-90" max="90"
+                  readonly aria-describedby="location-message" placeholder="Filled automatically"
+                  class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-3 text-sm text-slate-700 cursor-not-allowed">
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium mb-2" for="longitude">
+                  Longitude
+                </label>
+                <input id="longitude" type="number" step="any" min="-180" max="180"
+                  readonly aria-describedby="location-message" placeholder="Filled automatically"
+                  class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-3 text-sm text-slate-700 cursor-not-allowed">
+              </div>
             </div>
+
+            <p class="text-xs text-slate-500">
+              Your browser captures this device's location once; it does not track you continuously.
+              Use this only when you are at the hospital or collection location. If the request is for a different
+              location, do not use your own location as a substitute.
+            </p>
           </div>
-
-          <p class="text-xs text-slate-500">
-            Coordinates are required for nearby donor matching. Use the actual
-            collection location for real requests.
-          </p>
 
         </div>
       </div>

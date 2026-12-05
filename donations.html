@@ -81,6 +81,32 @@
     </article>
   </section>
 
+  <section class="mb-7 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+    <div class="mb-4">
+      <h2 class="text-lg font-bold text-slate-900">Record a donation</h2>
+      <p class="mt-1 text-sm text-slate-500">Create a donation record for a registered donor who attended your facility.</p>
+    </div>
+    <div class="mb-4 rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm text-blue-800">
+      BloodConnect records the status entered by authorized facility staff. It does not perform screening or make clinical decisions.
+    </div>
+    <form id="record-donation-form" class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="sm:col-span-2">
+        <label for="donation-donor" class="mb-1 block text-sm font-semibold text-slate-700">Registered donor</label>
+        <select id="donation-donor" required class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm">
+          <option value="">Loading registered donors…</option>
+        </select>
+      </div>
+      <div>
+        <label for="donation-date" class="mb-1 block text-sm font-semibold text-slate-700">Donation date</label>
+        <input id="donation-date" type="datetime-local" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm">
+      </div>
+      <div class="sm:col-span-3 flex flex-wrap items-center gap-3">
+        <button id="create-donation-button" type="submit" class="rounded-lg bg-brand-800 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-900 disabled:opacity-50">Create donation record</button>
+        <p id="record-donation-message" class="text-sm text-slate-500" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </section>
+
   <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
     <div class="border-b border-slate-100 px-5 py-5 sm:px-6">
       <div class="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
@@ -100,6 +126,7 @@
             <option value="scheduled">Scheduled</option>
             <option value="completed">Completed</option>
             <option value="cancelled">Cancelled</option>
+            <option value="rejected">Rejected</option>
           </select>
 
           <button id="refresh-donations" type="button" class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800 focus:outline-none focus:ring-4 focus:ring-slate-200">
@@ -121,10 +148,11 @@
             <th class="whitespace-nowrap px-5 py-4 font-bold">Outcome</th>
             <th class="whitespace-nowrap px-5 py-4 font-bold">Donation date</th>
             <th class="whitespace-nowrap px-5 py-4 font-bold">Recorded</th>
+            <th class="whitespace-nowrap px-5 py-4 font-bold">Action</th>
           </tr>
         </thead>
         <tbody id="donation-table-body" class="divide-y divide-slate-100">
-          <tr><td colspan="6" class="px-5 py-10 text-center text-slate-400">Loading donation records…</td></tr>
+          <tr><td colspan="7" class="px-5 py-10 text-center text-slate-400">Loading donation records…</td></tr>
         </tbody>
       </table>
     </div>
@@ -145,7 +173,6 @@
 <script src="js/session.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/boot.js"></script>
-<script>BCBoot.start({ protect: true, roles: ["blood_bank"], page: "donations" });</script>
 <script src="js/donations.js"></script>
 </body>
 </html>

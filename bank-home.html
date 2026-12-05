@@ -109,9 +109,8 @@
           Summary of your current stock operations.
         </p>
       </div>
-      <span class="text-xs text-slate-400">
-        <i class="fa-regular fa-clock mr-1"></i>
-        Live data pending
+      <span id="bank-data-status" class="text-xs text-slate-400">
+        <i class="fa-regular fa-clock mr-1"></i>Loading live data…
       </span>
     </div>
 
@@ -124,7 +123,7 @@
             <i class="fa-solid fa-droplet"></i>
           </span>
         </div>
-        <p class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p id="usable-units-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
         <p class="text-xs text-slate-400 mt-1">Awaiting inventory data</p>
       </article>
 
@@ -135,7 +134,7 @@
             <i class="fa-solid fa-layer-group"></i>
           </span>
         </div>
-        <p class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p id="available-groups-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
         <p class="text-xs text-slate-400 mt-1">Groups with recorded stock</p>
       </article>
 
@@ -146,7 +145,7 @@
             <i class="fa-solid fa-triangle-exclamation"></i>
           </span>
         </div>
-        <p class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p id="shortage-groups-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
         <p class="text-xs text-slate-400 mt-1">Based on stock thresholds</p>
       </article>
 
@@ -157,7 +156,7 @@
             <i class="fa-solid fa-inbox"></i>
           </span>
         </div>
-        <p class="text-3xl font-bold text-slate-900 mt-4">—</p>
+        <p id="pending-inquiries-count" class="text-3xl font-bold text-slate-900 mt-4">—</p>
         <p class="text-xs text-slate-400 mt-1">Awaiting your response</p>
       </article>
 
@@ -175,9 +174,8 @@
         </p>
       </div>
 
-      <span class="inline-flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg">
-        <i class="fa-solid fa-database"></i>
-        Database connection pending
+      <span id="bank-inventory-status" class="inline-flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg">
+        <i class="fa-solid fa-database"></i>Loading inventory…
       </span>
     </div>
 
@@ -190,86 +188,14 @@
       </div>
 
       <div id="blood-group-list">
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">A+</span>
-            <span class="text-sm font-semibold text-slate-800">A Positive</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">A−</span>
-            <span class="text-sm font-semibold text-slate-800">A Negative</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">B+</span>
-            <span class="text-sm font-semibold text-slate-800">B Positive</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">B−</span>
-            <span class="text-sm font-semibold text-slate-800">B Negative</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">AB+</span>
-            <span class="text-sm font-semibold text-slate-800">AB Positive</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">AB−</span>
-            <span class="text-sm font-semibold text-slate-800">AB Negative</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">O+</span>
-            <span class="text-sm font-semibold text-slate-800">O Positive</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
-        <div class="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_1fr_1fr] gap-3 items-center px-5 py-3.5">
-          <div class="flex items-center gap-3">
-            <span class="blood-type">O−</span>
-            <span class="text-sm font-semibold text-slate-800">O Negative</span>
-          </div>
-          <span class="hidden sm:block text-sm text-slate-400">Not connected</span>
-          <span class="text-right sm:text-left text-xs text-slate-400">Awaiting data</span>
-        </div>
-
+        <div class="px-5 py-8 text-center text-sm text-slate-400">Loading blood group summary…</div>
       </div>
     </div>
 
     <div class="px-5 py-3 bg-slate-50 border-t border-slate-100">
       <p class="text-xs text-slate-500">
         <i class="fa-solid fa-circle-info mr-1"></i>
-        Stock quantities and availability will be displayed after inventory integration.
+        Only units marked Available and not past their recorded expiry date are counted as usable stock.
       </p>
     </div>
   </section>
@@ -290,61 +216,9 @@
       </span>
     </div>
 
-    <div class="p-5 space-y-4">
-
-  <div id="inquiry-message" class="hidden"></div>
-
-  <div class="flex flex-col sm:flex-row gap-3 justify-between">
-    <input
-      id="inquiry-search"
-      type="search"
-      placeholder="Search blood group..."
-      class="w-full sm:max-w-xs border border-slate-200 rounded-lg px-3 py-2 text-sm"
-    >
-
-    <div class="flex gap-2">
-      <select
-        id="status-filter"
-        class="border border-slate-200 rounded-lg px-3 py-2 text-sm"
-      >
-        <option value="all">All statuses</option>
-        <option value="pending">Pending</option>
-        <option value="available">Available</option>
-        <option value="unavailable">Unavailable</option>
-      </select>
-
-      <button
-        id="refresh-inquiries"
-        class="border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold"
-      >
-        <i class="fa-solid fa-rotate mr-1"></i> Refresh
-      </button>
+    <div id="bank-inquiry-list" class="divide-y divide-slate-100">
+      <div class="px-5 py-10 text-center text-sm text-slate-400">Loading recent inquiries…</div>
     </div>
-  </div>
-
-  <div class="overflow-x-auto">
-    <table class="min-w-full text-left text-sm">
-      <thead class="bg-slate-50 text-slate-600">
-        <tr>
-          <th class="px-5 py-3">Hospital</th>
-          <th class="px-5 py-3">Blood Group</th>
-          <th class="px-5 py-3">Quantity</th>
-          <th class="px-5 py-3">Status</th>
-          <th class="px-5 py-3">Submitted</th>
-          <th class="px-5 py-3">Responded</th>
-        </tr>
-      </thead>
-      <tbody id="inquiry-table-body">
-        <tr>
-          <td colspan="6" class="px-5 py-10 text-center text-slate-400">
-            Loading hospital inquiries...
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-
-</div>
   </section>
 
   <!-- Monitoring -->
@@ -357,9 +231,8 @@
       <div>
         <h2 class="font-semibold text-lg">Shortage monitoring</h2>
         <p class="text-sm text-slate-300 mt-1 leading-relaxed max-w-2xl">
-          Minimum stock thresholds can help identify low-stock blood groups.
-          Shortage indicators will become available when inventory records
-          and threshold settings are connected.
+          The dashboard compares usable units against your saved minimum-stock thresholds.
+          Open the Shortage Dashboard to review each blood group.
         </p>
       </div>
     </div>
@@ -383,13 +256,7 @@
 <script src="js/layout.js"></script>
 <script src="js/boot.js"></script>
 
-<script>
-  BCBoot.start({
-    protect: true,
-    roles: ["blood_bank"],
-    page: "bank-home"
-  });
-</script>
+<script src="js/bank-home.js"></script>
 
 </body>
 </html>

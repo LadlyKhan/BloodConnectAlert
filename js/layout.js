@@ -1,4 +1,4 @@
-/* BloodConnect Alert: shared page shell (demo banner, header, mobile tab bar).
+/* BloodConnect Alert: shared page shell (header, mobile tab bar).
    Usage on any page, after the Tailwind scripts:
      <script src="js/layout.js"></script>
      <script>BC.renderShell({ role: "donor", page: "donor-home", userName: "Tanvir Ahmed" });</script>
@@ -12,28 +12,30 @@
    donor: {
   home: "donor-home",
   main: [
-["donor-home", "Dashboard", "fa-house"],    ["donor-home#alerts", "Alerts", "fa-bell"],
+    ["donor-home", "Home", "fa-house"],
+    ["donor-home#alerts", "Alerts", "fa-bell"],
     ["donor-profile", "Profile", "fa-user"],
     ["donor-history", "History", "fa-clock-rotate-left"]
   ]
 },
     requester: { home: "requester-home", main: [
-     ["requester-home", "Dashboard", "fa-house"],, ["request-new", "New request", "fa-circle-plus"],
-      ["requester-home#my", "My requests", "fa-list"]] },    
+      ["requester-home", "Home", "fa-house"], ["request-new", "New request", "fa-circle-plus"],
+      ["requester-home#my", "My requests", "fa-list"]] },
+    
 verifier: {
   home: "verifier-home",
   main: [
     ["verifier-home#queue", "Queue", "fa-inbox"],
-    ["verifier-home#active", "Active", "fa-list-check"],
+    ["verifier-home#active", "Active Requests", "fa-list-check"],
+    ["verifier-home#history", "Request History", "fa-clock-rotate-left"],
     ["verifier-home#matching", "Matching", "fa-users"],
-    ["verifier-home#history", "History", "fa-clock-rotate-left"],
-    ["verifier-home#dashboard", "Overview", "fa-chart-column"]
+    ["verifier-home#dashboard", "Dashboard", "fa-chart-column"]
   ]
 },
 
     
 hospital: { home: "hospital-home", main: [
-["hospital-home#home", "Dashboard", "fa-chart-line"],
+  ["hospital-home", "Home", "fa-house"],
   ["hospital-home#stock-search", "Stock Search", "fa-magnifying-glass"],
   ["hospital-home#inquiries", "Inquiries", "fa-comments"]
 ] },
@@ -41,7 +43,7 @@ hospital: { home: "hospital-home", main: [
 blood_bank: {
   home: "bank-home",
   main: [
-    ["bank-home", "Dashboard", "fa-house"],
+    ["bank-home", "Home", "fa-house"],
     ["donations", "Donations", "fa-droplet"],
     ["inventory", "Inventory", "fa-box-archive"],
     ["inquiry-inbox", "Inquiries", "fa-envelope-open-text"]
@@ -51,10 +53,11 @@ blood_bank: {
     ["shortage-dashboard", "Shortage Dashboard", "fa-chart-column"]
   ]
 },
-    admin: {
+    
+admin: {
   home: "admin-home",
   main: [
-    ["admin-home#overview", "Dashboard", "fa-house"],
+    ["admin-home#overview", "Home", "fa-house"],
     ["admin-home#users", "Users", "fa-users"],
     ["admin-home#facilities", "Facilities", "fa-hospital"],
     ["admin-home#audit", "Audit", "fa-clipboard-list"]
@@ -77,12 +80,15 @@ hospital: "Hospital", blood_bank: "Blood Bank", admin: "Admin" };
     const more = (cfg && cfg.more) || [];
 
     const deskLink = ([key, label, icon]) => {
-const [basePage, section] = key.split("#");
-
-const active = basePage === page &&
-  (!section ||
-   window.location.hash === "#" + section ||
-   (!window.location.hash && section === "overview"));      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-all ${RING} ${active ? "text-brand-800 bg-brand-50" : "text-slate-700 hover:bg-slate-100"}"><i class="fa-solid ${icon} text-xs" aria-hidden="true"></i>${esc(label)}</a>`;
+      const [basePage, section] = key.split("#");
+      const active = basePage === page &&
+        (!section ||
+         window.location.hash === "#" + section ||
+         (!window.location.hash && section === "overview"));
+      // Keep the Verifier's five desktop links compact without changing other roles.
+      const compact = role === "verifier";
+      const sizing = compact ? "px-2 py-1.5 text-xs gap-1 whitespace-nowrap" : "px-3 py-2 text-sm gap-1.5";
+      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="${sizing} rounded-lg font-medium flex items-center transition-all ${RING} ${active ? "text-brand-800 bg-brand-50" : "text-slate-700 hover:bg-slate-100"}"><i class="fa-solid ${icon} text-xs" aria-hidden="true"></i>${esc(label)}</a>`;
     };
     const menuLink = ([key, label, icon]) => {
 const [basePage, section] = key.split("#");
@@ -93,12 +99,26 @@ const active = basePage === page &&
    (!window.location.hash && section === "overview"));      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex items-center gap-2 px-4 py-2.5 text-sm ${active ? "text-brand-800 bg-brand-50 font-semibold" : "text-slate-700 hover:bg-slate-50"} ${RING}"><i class="fa-solid ${icon} w-4 text-center" aria-hidden="true"></i>${esc(label)}</a>`;
     };
     const tabLink = ([key, label, icon]) => {
-const [basePage, section] = key.split("#");
+      const [basePage, section] = key.split("#");
+      const active = basePage === page &&
+        (!section ||
+         window.location.hash === "#" + section ||
+         (!window.location.hash && section === "overview"));
 
-const active = basePage === page &&
-  (!section ||
-   window.location.hash === "#" + section ||
-   (!window.location.hash && section === "overview"));      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] text-[11px] font-medium ${active ? "text-brand-800" : "text-slate-500"} ${RING}"><i class="fa-solid ${icon} text-lg" aria-hidden="true"></i><span>${esc(label)}</span></a>`;
+      // Short labels and smaller touch tabs keep the Verifier's five-item
+      // mobile navigation tidy on narrow screens. Other roles are unchanged.
+      const compact = role === "verifier";
+      const mobileLabels = {
+        "Active Requests": "Active",
+        "Request History": "History",
+        "Dashboard": "Overview"
+      };
+      const displayLabel = compact ? (mobileLabels[label] || label) : label;
+      const sizing = compact
+        ? "gap-0 py-1.5 min-h-[48px] text-[10px] leading-tight"
+        : "gap-0.5 py-2 min-h-[56px] text-[11px]";
+      const iconSize = compact ? "text-base" : "text-lg";
+      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex flex-col items-center justify-center ${sizing} font-medium ${active ? "text-brand-800" : "text-slate-500"} ${RING}"><i class="fa-solid ${icon} ${iconSize}" aria-hidden="true"></i><span class="max-w-full truncate text-center">${esc(displayLabel)}</span></a>`;
     };
 
     const moreDesktop = more.length ? `
@@ -114,14 +134,7 @@ const active = basePage === page &&
     const sheet = more.length ? `
       <div id="bc-more-sheet" hidden class="lg:hidden fixed bottom-[57px] right-2 w-56 bg-white rounded-xl shadow-xl border border-slate-100 py-2 z-50">${more.map(menuLink).join("")}</div>` : "";
 
-    const banner = `
-      <div class="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2 text-xs md:text-sm font-medium" role="note">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-amber-600 flex-shrink-0" aria-hidden="true"></i>
-            <span><strong>Simulated demonstration platform.</strong> Reported availability is not a reservation. No medical decisions or screening are made here. SMS and email are simulated.</span></div>
-          <span class="bg-amber-200/60 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded font-bold whitespace-nowrap">Demo data</span>
-        </div>
-      </div>`;
+
 
     const publicLinks = [["index.html#how-it-works", "How it works"], ["index.html#roles", "Who it is for"]];
     const navHtml = cfg ? main.map(deskLink).join("") + moreDesktop
@@ -158,7 +171,7 @@ const active = basePage === page &&
       </nav>${sheet}` : "";
 
     const skip = '<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow">Skip to main content</a>';
-    document.body.insertAdjacentHTML("afterbegin", skip + banner + header);
+    document.body.insertAdjacentHTML("afterbegin", skip + header);
     document.body.insertAdjacentHTML("beforeend", tabbar);
     const un = document.getElementById("bc-user-name"); if (un) un.textContent = userName;   // safe: no HTML injection
     if (main.length) document.body.classList.add("pb-20", "lg:pb-0"); // room for the tab bar

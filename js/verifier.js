@@ -255,7 +255,7 @@ async function review(decision) {
 
       supabaseClient
         .from("alerts")
-        .select("id, request_id, stage, response_status, delivery_status, alerted_at")
+        .select("id, request_id, stage, response_status, response_reason, delivery_status, alerted_at")
         .order("alerted_at", { ascending: false })
     ]);
 
@@ -339,6 +339,14 @@ async function review(decision) {
             "Delivery status: " + (alert.delivery_status || "Not available")
           )
         );
+
+        if (alert.response_status === "Declined" && alert.response_reason) {
+          card.appendChild(createElement(
+            "p",
+            "mt-3 rounded-lg bg-amber-50 border border-amber-100 px-3 py-2 text-sm text-amber-800",
+            "Decline reason: " + alert.response_reason
+          ));
+        }
 
         matchingContainer.appendChild(card);
       });
