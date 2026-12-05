@@ -12,27 +12,28 @@
    donor: {
   home: "donor-home",
   main: [
-    ["donor-home", "Home", "fa-house"],
-    ["donor-home#alerts", "Alerts", "fa-bell"],
+["donor-home", "Dashboard", "fa-house"],    ["donor-home#alerts", "Alerts", "fa-bell"],
     ["donor-profile", "Profile", "fa-user"],
     ["donor-history", "History", "fa-clock-rotate-left"]
   ]
 },
     requester: { home: "requester-home", main: [
-      ["requester-home", "Home", "fa-house"], ["request-new", "New request", "fa-circle-plus"],
-      ["requester-home#my", "My requests", "fa-list"]] },
-    verifier: {
+     ["requester-home", "Dashboard", "fa-house"],, ["request-new", "New request", "fa-circle-plus"],
+      ["requester-home#my", "My requests", "fa-list"]] },    
+verifier: {
   home: "verifier-home",
   main: [
     ["verifier-home#queue", "Queue", "fa-inbox"],
-    ["verifier-home#active", "Active Requests", "fa-list-check"],
+    ["verifier-home#active", "Active", "fa-list-check"],
     ["verifier-home#matching", "Matching", "fa-users"],
-    ["verifier-home#dashboard", "Dashboard", "fa-chart-column"]
+    ["verifier-home#history", "History", "fa-clock-rotate-left"],
+    ["verifier-home#dashboard", "Overview", "fa-chart-column"]
   ]
 },
+
     
 hospital: { home: "hospital-home", main: [
-  ["hospital-home", "Home", "fa-house"],
+["hospital-home#home", "Dashboard", "fa-chart-line"],
   ["hospital-home#stock-search", "Stock Search", "fa-magnifying-glass"],
   ["hospital-home#inquiries", "Inquiries", "fa-comments"]
 ] },
@@ -40,7 +41,7 @@ hospital: { home: "hospital-home", main: [
 blood_bank: {
   home: "bank-home",
   main: [
-    ["bank-home", "Home", "fa-house"],
+    ["bank-home", "Dashboard", "fa-house"],
     ["donations", "Donations", "fa-droplet"],
     ["inventory", "Inventory", "fa-box-archive"],
     ["inquiry-inbox", "Inquiries", "fa-envelope-open-text"]
@@ -50,10 +51,16 @@ blood_bank: {
     ["shortage-dashboard", "Shortage Dashboard", "fa-chart-column"]
   ]
 },
-    admin: { home: "admin-home", main: [
-      ["admin-home", "Home", "fa-house"], ["users", "Users", "fa-users"],
-      ["facilities", "Facilities", "fa-hospital"], ["audit-log", "Audit", "fa-clipboard-list"]],
-      more: [["configuration", "Configuration", "fa-gear"], ["shortage-dashboard", "Dashboard", "fa-chart-column"]] }
+    admin: {
+  home: "admin-home",
+  main: [
+    ["admin-home#overview", "Dashboard", "fa-house"],
+    ["admin-home#users", "Users", "fa-users"],
+    ["admin-home#facilities", "Facilities", "fa-hospital"],
+    ["admin-home#audit", "Audit", "fa-clipboard-list"]
+  ]
+},
+
   };
   const ROLE_LABEL = { donor: "Donor", requester: "Requester", verifier: "Verifier",
 hospital: "Hospital", blood_bank: "Blood Bank", admin: "Admin" };
@@ -70,16 +77,28 @@ hospital: "Hospital", blood_bank: "Blood Bank", admin: "Admin" };
     const more = (cfg && cfg.more) || [];
 
     const deskLink = ([key, label, icon]) => {
-      const active = key === page;
-      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-all ${RING} ${active ? "text-brand-800 bg-brand-50" : "text-slate-700 hover:bg-slate-100"}"><i class="fa-solid ${icon} text-xs" aria-hidden="true"></i>${esc(label)}</a>`;
+const [basePage, section] = key.split("#");
+
+const active = basePage === page &&
+  (!section ||
+   window.location.hash === "#" + section ||
+   (!window.location.hash && section === "overview"));      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-1.5 transition-all ${RING} ${active ? "text-brand-800 bg-brand-50" : "text-slate-700 hover:bg-slate-100"}"><i class="fa-solid ${icon} text-xs" aria-hidden="true"></i>${esc(label)}</a>`;
     };
     const menuLink = ([key, label, icon]) => {
-      const active = key === page;
-      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex items-center gap-2 px-4 py-2.5 text-sm ${active ? "text-brand-800 bg-brand-50 font-semibold" : "text-slate-700 hover:bg-slate-50"} ${RING}"><i class="fa-solid ${icon} w-4 text-center" aria-hidden="true"></i>${esc(label)}</a>`;
+const [basePage, section] = key.split("#");
+
+const active = basePage === page &&
+  (!section ||
+   window.location.hash === "#" + section ||
+   (!window.location.hash && section === "overview"));      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex items-center gap-2 px-4 py-2.5 text-sm ${active ? "text-brand-800 bg-brand-50 font-semibold" : "text-slate-700 hover:bg-slate-50"} ${RING}"><i class="fa-solid ${icon} w-4 text-center" aria-hidden="true"></i>${esc(label)}</a>`;
     };
     const tabLink = ([key, label, icon]) => {
-      const active = key === page;
-      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] text-[11px] font-medium ${active ? "text-brand-800" : "text-slate-500"} ${RING}"><i class="fa-solid ${icon} text-lg" aria-hidden="true"></i><span>${esc(label)}</span></a>`;
+const [basePage, section] = key.split("#");
+
+const active = basePage === page &&
+  (!section ||
+   window.location.hash === "#" + section ||
+   (!window.location.hash && section === "overview"));      return `<a href="${href(key)}" ${active ? 'aria-current="page"' : ""} class="flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] text-[11px] font-medium ${active ? "text-brand-800" : "text-slate-500"} ${RING}"><i class="fa-solid ${icon} text-lg" aria-hidden="true"></i><span>${esc(label)}</span></a>`;
     };
 
     const moreDesktop = more.length ? `

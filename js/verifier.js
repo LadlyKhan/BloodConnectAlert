@@ -237,6 +237,8 @@ async function review(decision) {
     return card;
   }
   // Load the additional Verifier navigation sections.
+  
+  // Load the additional Verifier navigation sections.
   async function loadVerifierViews() {
     const activeContainer = $("active-requests-container");
     const matchingContainer = $("matching-container");
@@ -260,7 +262,6 @@ async function review(decision) {
     const activeRequests = activeResult.data || [];
     const alerts = alertsResult.data || [];
 
-    // Active Requests
     if (activeResult.error) {
       activeContainer.textContent =
         "Could not load active requests: " + activeResult.error.message;
@@ -275,42 +276,37 @@ async function review(decision) {
           "border border-slate-200 rounded-xl p-4"
         );
 
-        const title = createElement(
-          "h3",
-          "font-bold text-slate-900",
-          request.blood_group + " Blood Request"
+        card.append(
+          createElement("h3", "font-bold text-slate-900",
+            request.blood_group + " Blood Request"),
+          createElement(
+            "span",
+            "inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700",
+            request.status
+          ),
+          createElement(
+            "p",
+            "text-sm text-slate-600 mt-3",
+            (request.facility_name || "Facility not provided") +
+              " · " + request.quantity + " " + request.quantity_unit
+          ),
+          createElement(
+            "p",
+            "text-xs text-slate-500 mt-2",
+            "Urgency: " + request.urgency
+          )
         );
 
-        const status = createElement(
-          "span",
-          "inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700",
-          request.status
-        );
-
-        const details = createElement(
-          "p",
-          "text-sm text-slate-600 mt-3",
-          (request.facility_name || "Facility not provided") +
-          " · " + request.quantity + " " + request.quantity_unit
-        );
-
-        const urgency = createElement(
-          "p",
-          "text-xs text-slate-500 mt-2",
-          "Urgency: " + request.urgency
-        );
-
-        card.append(title, status, details, urgency);
         activeContainer.appendChild(card);
       });
     }
 
-    // Matching Results
     if (alertsResult.error) {
       matchingContainer.textContent =
         "Could not load matching results: " + alertsResult.error.message;
     } else if (!alerts.length) {
-      matchingContainer.textContent = "No donor alerts have been generated yet.";
+      matchingContainer.textContent =
+        "No donor alerts have been generated yet.";
     } else {
       matchingContainer.replaceChildren();
 
@@ -320,74 +316,54 @@ async function review(decision) {
           "border border-slate-200 rounded-xl p-4"
         );
 
-        const title = createElement(
-          "h3",
-          "font-semibold text-slate-900",
-          "Donor Alert"
+        card.append(
+          createElement("h3", "font-semibold text-slate-900", "Donor Alert"),
+          createElement(
+            "p",
+            "text-xs text-slate-500 mt-2",
+            "Request ID: " + alert.request_id
+          ),
+          createElement(
+            "p",
+            "text-sm text-slate-600 mt-2",
+            "Matching stage: " + (alert.stage || "Not available")
+          ),
+          createElement(
+            "p",
+            "text-sm font-semibold mt-2",
+            "Donor response: " + (alert.response_status || "Unknown")
+          ),
+          createElement(
+            "p",
+            "text-xs text-slate-500 mt-1",
+            "Delivery status: " + (alert.delivery_status || "Not available")
+          )
         );
 
-        const request = createElement(
-          "p",
-          "text-xs text-slate-500 mt-2",
-          "Request ID: " + alert.request_id
-        );
-
-        const stage = createElement(
-          "p",
-          "text-sm text-slate-600 mt-2",
-          "Matching stage: " + (alert.stage || "Not available")
-        );
-
-        const response = createElement(
-          "p",
-          "text-sm font-semibold mt-2",
-          "Donor response: " + (alert.response_status || "Unknown")
-        );
-
-        const delivery = createElement(
-          "p",
-          "text-xs text-slate-500 mt-1",
-          "Delivery status: " + (alert.delivery_status || "Not available")
-        );
-
-        card.append(title, request, stage, response, delivery);
         matchingContainer.appendChild(card);
       });
     }
 
-        // Dashboard analytics
-    const pendingAlerts = alerts.filter(
-      a => a.response_status === "Pending"
-    ).length;
-
-    const acceptedAlerts = alerts.filter(
-      a => a.response_status === "Accepted"
-    ).length;
-
-    const declinedAlerts = alerts.filter(
-      a => a.response_status === "Declined"
-    ).length;
-
+    const pendingAlerts =
+      alerts.filter(a => a.response_status === "Pending").length;
+    const acceptedAlerts =
+      alerts.filter(a => a.response_status === "Accepted").length;
+    const declinedAlerts =
+      alerts.filter(a => a.response_status === "Declined").length;
     const totalAlerts = alerts.length;
 
-    $("overview-pending").textContent =
-      $("pending-count").textContent;
-
+    $("overview-pending").textContent = $("pending-count").textContent;
     $("overview-active").textContent =
       activeResult.error ? "—" : activeRequests.length;
-
     $("overview-alerts").textContent =
       alertsResult.error ? "—" : totalAlerts;
-
     $("overview-accepted").textContent =
       alertsResult.error ? "—" : acceptedAlerts;
 
     $("dashboard-pending-alerts").textContent =
       alertsResult.error ? "—" : pendingAlerts;
-
     $("dashboard-accepted-alerts").textContent =
       alertsResult.error ? "—" : acceptedAlerts;
-
     $("dashboard-declined-alerts").textContent =
       alertsResult.error ? "—" : declinedAlerts;
 
@@ -398,36 +374,152 @@ async function review(decision) {
     $("acceptance-rate").textContent =
       alertsResult.error ? "—" : acceptanceRate + "%";
 
-    const pendingWidth = totalAlerts
-      ? (pendingAlerts / totalAlerts) * 100
-      : 0;
-
-    const acceptedWidth = totalAlerts
-      ? (acceptedAlerts / totalAlerts) * 100
-      : 0;
-
-    const declinedWidth = totalAlerts
-      ? (declinedAlerts / totalAlerts) * 100
-      : 0;
-
-    $("pending-bar").style.width = pendingWidth + "%";
-    $("accepted-bar").style.width = acceptedWidth + "%";
-    $("declined-bar").style.width = declinedWidth + "%";
+    $("pending-bar").style.width =
+      (totalAlerts ? pendingAlerts / totalAlerts * 100 : 0) + "%";
+    $("accepted-bar").style.width =
+      (totalAlerts ? acceptedAlerts / totalAlerts * 100 : 0) + "%";
+    $("declined-bar").style.width =
+      (totalAlerts ? declinedAlerts / totalAlerts * 100 : 0) + "%";
 
     const errors = [];
     if (activeResult.error) errors.push("Active requests unavailable.");
     if (alertsResult.error) errors.push("Matching statistics unavailable.");
 
-    $("overview-message").textContent =
-      errors.length
-        ? errors.join(" ")
-        : "Analytics calculated from stored Supabase donor alert records.";
+    $("overview-message").textContent = errors.length
+      ? errors.join(" ")
+      : "Analytics calculated from stored Supabase donor alert records.";
   }
-    refreshBtn.addEventListener("click", async () => {
+
+  // Request History
+  async function loadRequestHistory() {
+    const historyContainer = $("request-history-container");
+    if (!historyContainer) return;
+
+    historyContainer.textContent = "Loading request history...";
+
+    const { data: history, error } = await supabaseClient
+      .from("request_status_history")
+      .select("request_id, previous_status, new_status, changed_by, reason, created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) {
+      historyContainer.textContent =
+        "Could not load request history: " + error.message;
+      return;
+    }
+
+    if (!history || !history.length) {
+      historyContainer.textContent =
+        "No request decisions have been recorded yet.";
+      return;
+    }
+
+    const verifierIds = [
+      ...new Set(history.map(item => item.changed_by).filter(Boolean))
+    ];
+
+    const verifierNames = {};
+
+    if (verifierIds.length) {
+      const { data: profiles } = await supabaseClient
+        .from("profiles")
+        .select("id, full_name")
+        .in("id", verifierIds);
+
+      (profiles || []).forEach(profile => {
+        verifierNames[profile.id] = profile.full_name;
+      });
+    }
+
+    const table = document.createElement("table");
+    table.className = "min-w-full text-sm text-left";
+
+    const thead = document.createElement("thead");
+    thead.className = "bg-slate-50 text-slate-600";
+
+    const headerRow = document.createElement("tr");
+
+    [
+      "Request ID",
+      "Previous Status",
+      "Decision",
+      "Reason",
+      "Verifier",
+      "Date & Time"
+    ].forEach(label => {
+      const th = document.createElement("th");
+      th.className = "px-4 py-3 font-semibold whitespace-nowrap";
+      th.textContent = label;
+      headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    tbody.className = "divide-y divide-slate-100";
+
+    history.forEach(item => {
+      const row = document.createElement("tr");
+      row.className = "hover:bg-slate-50";
+
+      const values = [
+        item.request_id ? item.request_id.slice(0, 8) + "..." : "Unavailable",
+        item.previous_status || "New",
+        item.new_status || "Unknown",
+        item.reason || "No reason recorded",
+        verifierNames[item.changed_by] || "Verifier",
+        item.created_at
+          ? new Date(item.created_at).toLocaleString()
+          : "Unavailable"
+      ];
+
+      values.forEach((value, index) => {
+        const cell = document.createElement("td");
+        cell.className = "px-4 py-3 text-slate-600";
+
+        if (index === 2) {
+          const badge = document.createElement("span");
+          badge.className =
+            value === "Verified"
+              ? "px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700"
+              : value === "Rejected"
+                ? "px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700"
+                : "px-2 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700";
+          badge.textContent = value;
+          cell.appendChild(badge);
+        } else {
+          cell.textContent = value;
+        }
+
+        row.appendChild(cell);
+      });
+
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    historyContainer.replaceChildren(table);
+  }
+
+  // Refresh all Verifier dashboard sections
+  refreshBtn.addEventListener("click", async () => {
     await loadRequests();
     await loadVerifierViews();
+    await loadRequestHistory();
   });
 
+  // Refresh history independently
+  const historyRefreshBtn = $("history-refresh-btn");
+  if (historyRefreshBtn) {
+    historyRefreshBtn.addEventListener("click", loadRequestHistory);
+  }
+
+  // Initial page load
   await loadRequests();
   await loadVerifierViews();
+  await loadRequestHistory();
+
 })();
+

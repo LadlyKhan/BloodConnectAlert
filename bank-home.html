@@ -290,23 +290,61 @@
       </span>
     </div>
 
-    <div class="px-5 py-10 sm:py-12 text-center">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
-        <i class="fa-solid fa-inbox text-2xl"></i>
-      </div>
+    <div class="p-5 space-y-4">
 
-      <h3 class="font-semibold text-slate-800">No inquiries to display</h3>
+  <div id="inquiry-message" class="hidden"></div>
 
-      <p class="text-sm text-slate-500 max-w-md mx-auto mt-2 leading-relaxed">
-        Hospital requests will appear here when the inquiry workflow is connected.
-        You will be able to review requests and report your availability.
-      </p>
+  <div class="flex flex-col sm:flex-row gap-3 justify-between">
+    <input
+      id="inquiry-search"
+      type="search"
+      placeholder="Search blood group..."
+      class="w-full sm:max-w-xs border border-slate-200 rounded-lg px-3 py-2 text-sm"
+    >
 
-      <span class="inline-flex mt-4 items-center gap-2 text-xs text-slate-500 bg-slate-50 border border-slate-200 px-3 py-2 rounded-lg">
-        <i class="fa-solid fa-hourglass-half"></i>
-        Awaiting inquiry integration
-      </span>
+    <div class="flex gap-2">
+      <select
+        id="status-filter"
+        class="border border-slate-200 rounded-lg px-3 py-2 text-sm"
+      >
+        <option value="all">All statuses</option>
+        <option value="pending">Pending</option>
+        <option value="available">Available</option>
+        <option value="unavailable">Unavailable</option>
+      </select>
+
+      <button
+        id="refresh-inquiries"
+        class="border border-slate-200 rounded-lg px-3 py-2 text-sm font-semibold"
+      >
+        <i class="fa-solid fa-rotate mr-1"></i> Refresh
+      </button>
     </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left text-sm">
+      <thead class="bg-slate-50 text-slate-600">
+        <tr>
+          <th class="px-5 py-3">Hospital</th>
+          <th class="px-5 py-3">Blood Group</th>
+          <th class="px-5 py-3">Quantity</th>
+          <th class="px-5 py-3">Status</th>
+          <th class="px-5 py-3">Submitted</th>
+          <th class="px-5 py-3">Responded</th>
+        </tr>
+      </thead>
+      <tbody id="inquiry-table-body">
+        <tr>
+          <td colspan="6" class="px-5 py-10 text-center text-slate-400">
+            Loading hospital inquiries...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
   </section>
 
   <!-- Monitoring -->

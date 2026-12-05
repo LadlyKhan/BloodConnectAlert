@@ -123,8 +123,9 @@ async function loadShortageDashboard() {
         cell.className = "px-5 py-4 whitespace-nowrap";
 
         if (index === 0) {
-          cell.classList.add("font-bold", "text-slate-800");
-        } else if (index === 3) {
+  cell.classList.add("font-bold", "text-slate-800");
+  cell.textContent = value;
+}else if (index === 3) {
           const badge = document.createElement("span");
           badge.className =
             "inline-flex rounded-full px-3 py-1 text-xs font-semibold " +

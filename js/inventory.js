@@ -22,6 +22,8 @@ function formatDate(value) {
   return date.toLocaleDateString();
 }
 
+
+
 function renderInventory() {
   const search = document.getElementById("inventory-search").value
     .trim()
@@ -45,6 +47,29 @@ function renderInventory() {
   if (filtered.length === 0) {
     emptyState.classList.remove("hidden");
     inventoryTable.closest("table").classList.add("hidden");
+
+    const title = document.getElementById("inventory-empty-title");
+    const description = document.getElementById("inventory-empty-description");
+    const thresholdContext = document.getElementById("inventory-threshold-context");
+
+    if (inventoryRecords.length === 0) {
+      title.textContent = "No blood units recorded yet";
+
+      description.textContent =
+        "Your facility currently has no recorded blood-unit inventory. " +
+        "Your saved stock thresholds are shown below for reference.";
+
+      thresholdContext.classList.remove("hidden");
+    } else {
+      title.textContent = "No matching inventory records";
+
+      description.textContent =
+        "No recorded units match your current search or blood-group filter. " +
+        "Try changing your search or selecting another blood group.";
+
+      thresholdContext.classList.add("hidden");
+    }
+
     return;
   }
 
@@ -83,6 +108,7 @@ function renderInventory() {
   });
 }
 
+
 function updateInventorySummary() {
   const now = new Date();
   const sevenDaysFromNow = new Date();
@@ -106,6 +132,77 @@ function updateInventorySummary() {
 
   document.getElementById("expired-units").textContent = expired;
   document.getElementById("expiring-units").textContent = expiring;
+}
+
+
+async function loadInventoryThresholds() {
+  const context = document.getElementById("inventory-threshold-context");
+  const list = document.getElementById("inventory-threshold-list");
+
+  context.classList.remove("hidden");
+  list.textContent = "Loading saved thresholds...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await supabaseClient.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error("Could not identify your account.");
+    }
+
+    const { data: facilities, error: facilityError } =
+      await supabaseClient
+        .from("facilities")
+        .select("id")
+        .eq("owner_profile_id", user.id)
+        .eq("facility_type", "Blood Bank")
+        .eq("verification_status", "Approved")
+        .limit(1);
+
+    if (facilityError) throw facilityError;
+
+    if (!facilities || facilities.length === 0) {
+      list.textContent = "No approved Blood Bank facility found.";
+      return;
+    }
+
+    const { data, error } = await supabaseClient
+      .from("stock_thresholds")
+      .select("blood_group, minimum_quantity")
+      .eq("facility_id", facilities[0].id)
+      .order("blood_group");
+
+    if (error) throw error;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "No saved thresholds found.";
+      return;
+    }
+
+    data.forEach(item => {
+      const card = document.createElement("div");
+      card.className =
+        "rounded-lg bg-white border border-slate-200 p-3";
+
+      const group = document.createElement("p");
+      group.className = "font-bold text-slate-800";
+      group.textContent = item.blood_group;
+
+      const quantity = document.createElement("p");
+      quantity.className = "text-xs text-slate-500 mt-1";
+      quantity.textContent =
+        `Minimum: ${item.minimum_quantity} units`;
+
+      card.append(group, quantity);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Threshold context loading failed:", error);
+    list.textContent = "Saved threshold settings could not be loaded.";
+  }
 }
 
 async function loadInventory() {
@@ -147,10 +244,8 @@ async function loadInventory() {
   renderInventory();
 
   if (inventoryRecords.length === 0) {
-    showInventoryMessage(
-      "Inventory loaded successfully. No blood units have been recorded yet."
-    );
-  }
+  await loadInventoryThresholds();
+}
 }
 
 document.getElementById("refresh-inventory")

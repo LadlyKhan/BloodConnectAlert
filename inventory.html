@@ -117,7 +117,51 @@
         </table>
       </div>
 
-      <div id="inventory-empty" class="hidden text-center py-12 px-5">
+
+<div id="inventory-empty" class="hidden px-5 py-10 sm:py-12">
+  <div class="max-w-2xl mx-auto text-center">
+    <div class="w-16 h-16 rounded-2xl bg-red-50 text-red-700 flex items-center justify-center mx-auto mb-5 text-2xl">
+      <i class="fa-solid fa-box-open"></i>
+    </div>
+
+    <h3 id="inventory-empty-title" class="text-lg font-bold text-slate-900">
+      No blood units recorded yet
+    </h3>
+
+    <p id="inventory-empty-description" class="text-sm text-slate-500 mt-2 leading-6">
+      Your facility does not have any recorded blood-unit inventory.
+      The summary above reflects the records currently available in the system.
+    </p>
+
+    <div id="inventory-threshold-context"
+      class="hidden mt-7 text-left rounded-xl border border-slate-200 bg-slate-50 p-5">
+
+      <div class="flex items-start gap-3 mb-4">
+        <div class="w-9 h-9 shrink-0 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-slate-600">
+          <i class="fa-solid fa-sliders"></i>
+        </div>
+        <div>
+          <h4 class="font-semibold text-slate-800">
+            Your saved stock thresholds
+          </h4>
+          <p class="text-xs text-slate-500 mt-1">
+            These are your minimum stock targets, not current inventory.
+          </p>
+        </div>
+      </div>
+
+      <div id="inventory-threshold-list"
+        class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      </div>
+
+      <a href="thresholds.html"
+        class="inline-flex items-center gap-2 mt-5 text-sm font-semibold text-red-700 hover:text-red-800">
+        Review stock thresholds
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+  </div>
+</div>
         <div class="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-400 text-xl">
           <i class="fa-solid fa-box-open"></i>
         </div>

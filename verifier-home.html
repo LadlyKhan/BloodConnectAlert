@@ -126,6 +126,30 @@
   </div>
 </section>
 
+<!-- REQUEST HISTORY -->
+<section id="history" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 mt-8 scroll-mt-24">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+    <div>
+      <h2 class="text-lg font-bold text-slate-900">Request History</h2>
+      <p class="text-sm text-slate-500 mt-1">
+        Review previous verification decisions and their recorded reasons.
+      </p>
+    </div>
+    <button id="history-refresh-btn"
+      class="px-4 py-2 rounded-lg border border-slate-200 text-sm font-semibold hover:bg-slate-50">
+      <i class="fa-solid fa-rotate-right mr-2"></i>Refresh History
+    </button>
+  </div>
+
+  <p class="text-xs text-slate-500 mb-4">
+    Showing the latest 50 recorded decisions.
+  </p>
+
+  <div id="request-history-container" class="overflow-x-auto">
+    <p class="text-sm text-slate-400">Loading request history...</p>
+  </div>
+</section>
+
 <!-- DASHBOARD -->
 <section id="dashboard" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 mt-8 scroll-mt-24">
   <h2 class="text-lg font-bold text-slate-900">Verifier Overview</h2>

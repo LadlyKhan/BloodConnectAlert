@@ -89,7 +89,7 @@ function renderInquiries() {
   if (filteredInquiries.length === 0) {
     inquiryTableBody.innerHTML = `
       <tr>
-        <td colspan="6" class="px-5 py-12 text-center">
+        <td colspan="7" class="px-5 py-12 text-center">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
             <i class="fa-solid fa-inbox text-2xl"></i>
           </div>
@@ -124,6 +124,31 @@ function renderInquiries() {
         <td class="px-5 py-4">${formatStatus(inquiry.status)}</td>
         <td class="px-5 py-4 text-sm text-slate-600">${escapeHTML(formatDate(inquiry.created_at))}</td>
         <td class="px-5 py-4 text-sm text-slate-600">${escapeHTML(formatDate(inquiry.response_time))}</td>
+        <td class="px-5 py-4">
+  ${
+    String(inquiry.status).toLowerCase() === "pending"
+      ? `
+        <div class="flex gap-2">
+          <button
+            type="button"
+            data-inquiry-id="${escapeHTML(inquiry.id)}"
+            data-response="Available"
+            class="px-3 py-2 rounded-lg bg-green-600 text-white text-xs font-semibold hover:bg-green-700">
+            Available
+          </button>
+          <button
+            type="button"
+            data-inquiry-id="${escapeHTML(inquiry.id)}"
+            data-response="Unavailable"
+            class="px-3 py-2 rounded-lg bg-red-600 text-white text-xs font-semibold hover:bg-red-700">
+            Unavailable
+          </button>
+        </div>
+      `
+      : '<span class="text-xs text-slate-500">Response recorded</span>'
+  }
+</td>
+        
       </tr>`;
   }).join("");
 }
@@ -133,7 +158,7 @@ async function loadInquiries() {
 
   inquiryTableBody.innerHTML = `
     <tr>
-      <td colspan="6" class="px-5 py-12 text-center text-sm text-slate-400">
+      <td colspan="7" class="px-5 py-12 text-center text-sm text-slate-400">
         <i class="fa-solid fa-spinner fa-spin mr-2"></i>
         Loading inquiries...
       </td>
@@ -164,7 +189,7 @@ async function loadInquiries() {
       updateInquirySummary(allInquiries);
       inquiryTableBody.innerHTML = `
         <tr>
-          <td colspan="6" class="px-5 py-12 text-center text-sm text-slate-500">
+          <td colspan="7" class="px-5 py-12 text-center text-sm text-slate-500">
             No approved Blood Bank facility is linked to this account.
           </td>
         </tr>`;
@@ -193,7 +218,7 @@ async function loadInquiries() {
     updateInquirySummary(allInquiries);
     inquiryTableBody.innerHTML = `
       <tr>
-        <td colspan="6" class="px-5 py-12 text-center text-sm text-red-600">
+        <td colspan="7" class="px-5 py-12 text-center text-sm text-red-600">
           Could not load hospital inquiries.
         </td>
       </tr>`;
@@ -208,4 +233,47 @@ inquirySearch.addEventListener("input", renderInquiries);
 statusFilter.addEventListener("change", renderInquiries);
 refreshInquiriesButton.addEventListener("click", loadInquiries);
 
+inquiryTableBody.addEventListener("click", async (event) => {
+  const button = event.target.closest(
+    "button[data-inquiry-id][data-response]"
+  );
+
+  if (!button) return;
+
+  const inquiryId = button.dataset.inquiryId;
+  const response = button.dataset.response;
+
+  if (!["Available", "Unavailable"].includes(response)) return;
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const { error } = await supabaseClient
+      .from("inquiries")
+      .update({
+        status: response,
+        response_time: new Date().toISOString()
+      })
+      .eq("id", inquiryId)
+      .eq("status", "Pending");
+
+    if (error) throw error;
+
+    showInquiryMessage(
+      "Inquiry successfully marked " + response + "."
+    );
+
+    await loadInquiries();
+
+  } catch (error) {
+    console.error("Inquiry response failed:", error);
+    showInquiryMessage(
+      "Could not submit response: " + error.message,
+      true
+    );
+    button.disabled = false;
+    button.textContent = response;
+  }
+});
 loadInquiries();

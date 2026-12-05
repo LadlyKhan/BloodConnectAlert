@@ -50,22 +50,22 @@
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
 
       <article class="bg-white border border-slate-200 rounded-xl p-5">
-        <div class="flex items-center justify-between">
-          <p class="text-sm text-slate-500">My inquiries</p>
-          <i class="fa-solid fa-comments text-brand-800"></i>
-        </div>
-        <p class="text-2xl font-bold text-slate-900 mt-3">—</p>
-        <p class="text-xs text-slate-400 mt-1">Inquiry data not connected yet</p>
-      </article>
+  <div class="flex items-center justify-between">
+    <p class="text-sm text-slate-500">My inquiries</p>
+    <i class="fa-solid fa-comments text-brand-800"></i>
+  </div>
+  <p id="inquiry-total-count" class="text-2xl font-bold text-slate-900 mt-3">—</p>
+  <p class="text-xs text-slate-400 mt-1">Total submitted inquiries</p>
+</article>
 
-      <article class="bg-white border border-slate-200 rounded-xl p-5">
-        <div class="flex items-center justify-between">
-          <p class="text-sm text-slate-500">Pending responses</p>
-          <i class="fa-solid fa-clock text-amber-600"></i>
-        </div>
-        <p class="text-2xl font-bold text-slate-900 mt-3">—</p>
-        <p class="text-xs text-slate-400 mt-1">Inquiry data not connected yet</p>
-      </article>
+<article class="bg-white border border-slate-200 rounded-xl p-5">
+  <div class="flex items-center justify-between">
+    <p class="text-sm text-slate-500">Pending responses</p>
+    <i class="fa-solid fa-clock text-amber-600"></i>
+  </div>
+  <p id="inquiry-pending-count" class="text-2xl font-bold text-slate-900 mt-3">—</p>
+  <p class="text-xs text-slate-400 mt-1">Awaiting blood bank responses</p>
+</article>
 
       <article class="bg-white border border-slate-200 rounded-xl p-5">
   <div class="flex items-center justify-between">
@@ -370,6 +370,17 @@ async function loadInquiries() {
     return;
   }
 
+  
+  // Update Hospital inquiry overview statistics.
+const inquiryRows = inquiries || [];
+
+document.getElementById("inquiry-total-count").textContent =
+  inquiryRows.length;
+
+document.getElementById("inquiry-pending-count").textContent =
+  inquiryRows.filter(
+    item => String(item.status || "").toLowerCase() === "pending"
+  ).length;
   container.replaceChildren();
 
   if (!inquiries || inquiries.length === 0) {
